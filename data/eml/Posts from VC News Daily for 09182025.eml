@@ -1,8 +1,8 @@
 Return-Path: <bounce-mc.us5_127362454.10137033-0d42d30f32@mail18.atl301.rsgsv.net>
-Received: from phl-compute-11.internal (phl-compute-11.internal [10.202.2.51])
-	 by slotpi08m22 (Cyrus 3.13.0-alpha0-1232-g5ef1697bd-fm-20250915.001-g5ef1697b) with LMTPA;
+Received: from mail-compute-01.example.com (mail-compute-01.example.com [192.0.2.51])
+	 by slot01 (Cyrus 3.13.0-alpha0-1232-g5ef1697bd-fm-20250915.001-g5ef1697b) with LMTPA;
 	 Thu, 18 Sep 2025 16:04:37 -0400
-X-Cyrus-Session-Id: slotpi08m22-1758225877-684039-2-5802806370774008530
+X-Cyrus-Session-Id: slot01-1758225877-684039-2-5802806370774008530
 X-Sieve: CMU Sieve 3.0
 X-Spam-known-sender: no ("Email failed DMARC policy for domain")
 X-Spam-sender-reputation: 1000 (email; noauth)
@@ -19,12 +19,12 @@ X-Spam-charsets: subject='utf-8', plain='utf-8', html='utf-8'
 X-Resolved-to: williamcallahan@fastmail.com
 X-Delivered-to: updates@csweb.io
 X-Mail-from: bounce-mc.us5_127362454.10137033-0d42d30f32@mail18.atl301.rsgsv.net
-Received: from phl-mx-06 ([10.202.2.205])
-  by phl-compute-11.internal (LMTPProxy); Thu, 18 Sep 2025 16:04:37 -0400
+Received: from phl-mx-06 ([192.0.2.205])
+  by mail-compute-01.example.com (LMTPProxy); Thu, 18 Sep 2025 16:04:37 -0400
 Received: from phl-mx-06.messagingengine.com (localhost [127.0.0.1])
-	by mailmx.phl.internal (Postfix) with ESMTP id 5430F55200CF
+	by mailmx.example.com (Postfix) with ESMTP id 5430F55200CF
 	for <updates@csweb.io>; Thu, 18 Sep 2025 16:04:36 -0400 (EDT)
-Received: from mailmx.phl.internal (localhost [127.0.0.1])
+Received: from mailmx.example.com (localhost [127.0.0.1])
     by phl-mx-06.messagingengine.com (Authentication Milter) with ESMTP
     id 66B5F17A50E.0A86D55200F3;
     Thu, 18 Sep 2025 16:04:36 -0400

@@ -29,7 +29,7 @@ class UniversalReasoningContractTest {
 
     private static final String GENERIC_COMPATIBLE_URL = "https://models.example.test/v1";
     private static final String OPENROUTER_URL = "https://openrouter.ai/api/v1";
-    private static final String SHARED_GATEWAY_URL = "https://api.llm-gateway.iocloudhost.net/v1";
+    private static final String SHARED_GATEWAY_URL = "https://api.llm-gateway.example.com/v1";
     private static final String GATEWAY_TIER_HEADER = "X-Tier";
     private static final String INTERACTIVE_GATEWAY_TIER = "production-z";
 
