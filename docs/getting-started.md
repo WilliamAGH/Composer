@@ -52,10 +52,10 @@ Spring loads environment variables and supports optional dotenv-style files via 
 | Variable | Required | Description |
 |----------|----------|-------------|
 | `OPENAI_API_KEY` | Yes | API key for OpenAI or compatible provider |
-| `OPENAI_BASE_URL` | No | Provider endpoint (default: `https://api.llm-gateway.iocloudhost.net/v1`) |
+| `OPENAI_BASE_URL` | No | OpenAI-compatible endpoint (default: `https://api.openai.com/v1`) |
 | `LLM_MODEL` | No | Model identifier (default: `gemma-4-26b-a4b`) |
 
-By default, chat requests use the queued LLM gateway and its `gemma-4-26b-a4b` model. Set the variables above to use another OpenAI-compatible provider or model.
+The default model is intended for a shared gateway. For OpenAI, set `LLM_MODEL` to a Responses API model available to your account. For a shared gateway, set `OPENAI_BASE_URL` to its endpoint, for example `https://api.llm-gateway.example.com/v1`.
 
 ### Reasoning effort
 

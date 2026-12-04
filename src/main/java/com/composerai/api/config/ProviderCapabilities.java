@@ -1,5 +1,6 @@
 package com.composerai.api.config;
 
+import java.net.URI;
 import java.util.Locale;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -13,6 +14,7 @@ import org.slf4j.LoggerFactory;
 public class ProviderCapabilities {
 
     private static final Logger logger = LoggerFactory.getLogger(ProviderCapabilities.class);
+    private static final String SHARED_GATEWAY_HOST_LABEL = ".llm-gateway.";
 
     private final ProviderType type;
     private final String baseUrl;
@@ -57,9 +59,10 @@ public class ProviderCapabilities {
         }
 
         String normalized = baseUrl.toLowerCase(Locale.ROOT);
+        String host = URI.create(normalized.trim()).getHost();
         ProviderType type;
 
-        if (normalized.contains("api.llm-gateway.iocloudhost.net")) {
+        if (host != null && ("." + host + ".").contains(SHARED_GATEWAY_HOST_LABEL)) {
             type = ProviderType.SHARED_GATEWAY;
         } else if (normalized.contains("api.openai.com")) {
             type = ProviderType.OPENAI;
