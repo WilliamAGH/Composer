@@ -44,6 +44,7 @@ public class ClientConfiguration {
         try {
             // Base URL comes from properties (which handles env var fallback chain)
             String baseUrl = openAiProperties.getApi().getBaseUrl();
+            ProviderCapabilities.requireSafeBaseUrl(baseUrl);
             log.debug("Using base URL: {}", baseUrl);
 
             // Detect provider capabilities for logging
@@ -93,6 +94,12 @@ public class ClientConfiguration {
         }
 
         String baseUrl = openAiProperties.getApi().getBaseUrl();
+        try {
+            ProviderCapabilities.requireSafeBaseUrl(baseUrl);
+        } catch (IllegalArgumentException e) {
+            log.warn("Invalid or insecure OpenAI base URL - RestClient will fail if used", e);
+            return null;
+        }
 
         return org.springframework.web.client.RestClient.builder()
                 .baseUrl(baseUrl)

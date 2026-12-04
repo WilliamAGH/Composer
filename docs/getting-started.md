@@ -53,9 +53,9 @@ Spring loads environment variables and supports optional dotenv-style files via 
 |----------|----------|-------------|
 | `OPENAI_API_KEY` | Yes | API key for OpenAI or compatible provider |
 | `OPENAI_BASE_URL` | No | OpenAI-compatible endpoint (default: `https://api.openai.com/v1`) |
-| `LLM_MODEL` | No | Model identifier (default: `gemma-4-26b-a4b`) |
+| `LLM_MODEL` | No | Model identifier (default: `gpt-4.1-mini`) |
 
-The default model is intended for a shared gateway. For OpenAI, set `LLM_MODEL` to a Responses API model available to your account. For a shared gateway, set `OPENAI_BASE_URL` to its endpoint, for example `https://api.llm-gateway.example.com/v1`.
+The default model works with the default OpenAI endpoint. For a shared gateway, set `OPENAI_BASE_URL` to its endpoint (for example, `https://api.llm-gateway.example.com/v1`) and set `LLM_MODEL` to a model served by that gateway.
 
 ### Reasoning effort
 
