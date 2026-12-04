@@ -1,6 +1,5 @@
 {
   "ignores": [
-    "glob",
     "lucide-svelte",
     "postcss",
     "postcss-html",

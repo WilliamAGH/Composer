@@ -41,7 +41,6 @@
     "@tsconfig/svelte": "^5.0.6",
     "@types/node": "^25.0.9",
     "autoprefixer": "^10.4.22",
-    "glob": "10.5.0",
     "oxfmt": "^0.27.0",
     "oxlint": "^1.42.0",
     "oxlint-tsgolint": "^0.11.3",
@@ -60,7 +59,15 @@
     "esbuild": "0.25.0",
     "sucrase": "3.35.1",
     "minimatch": "^11.0.8",
-    "postcss-selector-parser": "^6.1.5",
+    "@tailwindcss/typography": {
+      "postcss-selector-parser": "^6.1.5"
+    },
+    "postcss-nested": {
+      "postcss-selector-parser": "^6.1.5"
+    },
+    "tailwindcss": {
+      "postcss-selector-parser": "^6.1.5"
+    },
     "oxfmt": {
       "tinypool": "2.1.2"
     }
