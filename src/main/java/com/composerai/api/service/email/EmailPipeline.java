@@ -205,7 +205,7 @@ public final class EmailPipeline {
                     "SentDate");
         }
 
-        return new DateMetadata(null, null, null, originalDateHeader, null);
+        return new DateMetadata(originalDateHeader);
     }
 
     private static OffsetDateTime parseReceivedDate(MimeMessage message) throws MessagingException {
@@ -234,6 +234,10 @@ public final class EmailPipeline {
 
     private record DateMetadata(
             OffsetDateTime timestamp, String displayLabel, String isoTimestamp, String originalHeader, String source) {
+        DateMetadata(String originalHeader) {
+            this(null, null, null, originalHeader, null);
+        }
+
         DateMetadata {
             if (timestamp != null && (displayLabel == null || displayLabel.isBlank())) {
                 displayLabel = DISPLAY_DATE_FORMAT.format(timestamp);

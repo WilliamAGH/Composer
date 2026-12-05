@@ -18,6 +18,9 @@ public class ProviderCapabilities {
 
     private static final Logger logger = LoggerFactory.getLogger(ProviderCapabilities.class);
     private static final String SHARED_GATEWAY_HOST_LABEL = ".llm-gateway.";
+    private static final int MAX_IPV4_OCTET = 255;
+    private static final int IPV4_OCTET_GROUPS = 3;
+    private static final int BRACKETED_HOST_MIN_LENGTH = 3;
     private static final Pattern IPV4_LOOPBACK_PATTERN =
             Pattern.compile("^127\\.(\\d{1,3})\\.(\\d{1,3})\\.(\\d{1,3})$");
 
@@ -138,7 +141,7 @@ public class ProviderCapabilities {
 
     private static boolean isLoopbackHost(String host) {
         String candidate = host.trim();
-        if (candidate.startsWith("[") && candidate.endsWith("]") && candidate.length() > 2) {
+        if (candidate.startsWith("[") && candidate.endsWith("]") && candidate.length() >= BRACKETED_HOST_MIN_LENGTH) {
             candidate = candidate.substring(1, candidate.length() - 1);
         }
         String normalized = candidate.toLowerCase(Locale.ROOT);
@@ -149,8 +152,8 @@ public class ProviderCapabilities {
         if (!matcher.matches()) {
             return false;
         }
-        for (int group = 1; group <= 3; group++) {
-            if (Integer.parseInt(matcher.group(group)) > 255) {
+        for (int group = 1; group <= IPV4_OCTET_GROUPS; group++) {
+            if (Integer.parseInt(matcher.group(group)) > MAX_IPV4_OCTET) {
                 return false;
             }
         }

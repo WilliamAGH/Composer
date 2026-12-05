@@ -54,6 +54,20 @@ public class MailboxFolderTransitionService {
     }
 
     /**
+     * Maps each identified message to its baseline folder id, skipping null messages and messages without an id.
+     */
+    public Map<String, String> deriveBaselineFolderIds(List<EmailMessage> messages) {
+        Map<String, String> folderIdByMessageId = new LinkedHashMap<>();
+        for (EmailMessage message : messages) {
+            if (message != null && message.id() != null) {
+                folderIdByMessageId.put(
+                        message.id(), deriveBaselineFolder(message).value());
+            }
+        }
+        return folderIdByMessageId;
+    }
+
+    /**
      * Returns the baseline folder derived from message metadata (labels + defaults).
      * Drafts and sent messages are treated as first-class folders even before SMTP wiring exists.
      */

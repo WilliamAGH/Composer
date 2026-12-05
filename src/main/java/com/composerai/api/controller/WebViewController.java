@@ -3,9 +3,7 @@ package com.composerai.api.controller;
 import com.composerai.api.domain.service.MailboxFolderTransitionService;
 import com.composerai.api.service.email.EmailMessageProvider;
 import jakarta.servlet.http.HttpSession;
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -39,8 +37,7 @@ public class WebViewController {
     }
 
     @GetMapping("/email-client")
-    public String emailClientLegacyRedirect() {
-        // Preserve backward-compatible path while serving the modern UI
+    public String redirectToEmailClientV2() {
         return "redirect:/email-client-v2";
     }
 
@@ -50,18 +47,7 @@ public class WebViewController {
         List<com.composerai.api.model.EmailMessage> emailMessages = emailMessageProvider.loadEmails();
         model.addAttribute("emailMessages", emailMessages);
         model.addAttribute("folderCounts", mailboxFolderTransitionService.computeFolderCounts(emailMessages));
-        Map<String, String> effectiveFolders = new LinkedHashMap<>();
-        for (com.composerai.api.model.EmailMessage emailMessage : emailMessages) {
-            if (emailMessage == null || emailMessage.id() == null) {
-                continue;
-            }
-            effectiveFolders.put(
-                    emailMessage.id(),
-                    mailboxFolderTransitionService
-                            .deriveBaselineFolder(emailMessage)
-                            .value());
-        }
-        model.addAttribute("effectiveFolders", effectiveFolders);
+        model.addAttribute("effectiveFolders", mailboxFolderTransitionService.deriveBaselineFolderIds(emailMessages));
         return "email-client-v2";
     }
 }

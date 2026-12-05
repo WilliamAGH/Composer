@@ -18,6 +18,13 @@ public final class TemporalUtils {
     private static final DateTimeFormatter HUMAN_READABLE_FORMAT =
             DateTimeFormatter.ofPattern("EEEE, MMMM d, yyyy 'at' h:mm a z", Locale.US);
 
+    private static final long SECONDS_PER_MINUTE = 60;
+    private static final long SECONDS_PER_HOUR = 60 * SECONDS_PER_MINUTE;
+    private static final long SECONDS_PER_DAY = 24 * SECONDS_PER_HOUR;
+    private static final long SECONDS_PER_WEEK = 7 * SECONDS_PER_DAY;
+    private static final long SECONDS_PER_MONTH = 30 * SECONDS_PER_DAY;
+    private static final long SECONDS_PER_YEAR = 365 * SECONDS_PER_DAY;
+
     private TemporalUtils() {
         throw new AssertionError("Utility class should not be instantiated");
     }
@@ -79,43 +86,32 @@ public final class TemporalUtils {
         long absSeconds = Math.abs(seconds);
 
         // Just now (within 1 minute)
-        if (absSeconds < 60) {
+        if (absSeconds < SECONDS_PER_MINUTE) {
             return "just now";
         }
 
-        // Minutes
-        if (absSeconds < 3600) {
-            long minutes = absSeconds / 60;
-            return formatRelative(minutes, "minute", isPast);
+        if (absSeconds < SECONDS_PER_HOUR) {
+            return formatRelative(absSeconds / SECONDS_PER_MINUTE, "minute", isPast);
         }
 
-        // Hours
-        if (absSeconds < 86400) {
-            long hours = absSeconds / 3600;
-            return formatRelative(hours, "hour", isPast);
+        if (absSeconds < SECONDS_PER_DAY) {
+            return formatRelative(absSeconds / SECONDS_PER_HOUR, "hour", isPast);
         }
 
-        // Days
-        if (absSeconds < 604800) {
-            long days = absSeconds / 86400;
-            return formatRelative(days, "day", isPast);
+        if (absSeconds < SECONDS_PER_WEEK) {
+            return formatRelative(absSeconds / SECONDS_PER_DAY, "day", isPast);
         }
 
-        // Weeks
-        if (absSeconds < 2592000) {
-            long weeks = absSeconds / 604800;
-            return formatRelative(weeks, "week", isPast);
+        if (absSeconds < SECONDS_PER_MONTH) {
+            return formatRelative(absSeconds / SECONDS_PER_WEEK, "week", isPast);
         }
 
         // Months (approximate)
-        if (absSeconds < 31536000) {
-            long months = absSeconds / 2592000;
-            return formatRelative(months, "month", isPast);
+        if (absSeconds < SECONDS_PER_YEAR) {
+            return formatRelative(absSeconds / SECONDS_PER_MONTH, "month", isPast);
         }
 
-        // Years
-        long years = absSeconds / 31536000;
-        return formatRelative(years, "year", isPast);
+        return formatRelative(absSeconds / SECONDS_PER_YEAR, "year", isPast);
     }
 
     /**

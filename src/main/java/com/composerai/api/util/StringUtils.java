@@ -8,6 +8,8 @@ import java.util.Map;
  */
 public final class StringUtils {
 
+    private static final int MAX_URI_LENGTH = 2048;
+
     private StringUtils() {
         // Utility class - prevent instantiation
     }
@@ -173,7 +175,7 @@ public final class StringUtils {
             java.net.URI cleaned = new java.net.URI(uri.getScheme(), uri.getAuthority(), uri.getPath(), null, null);
 
             String output = cleaned.toString();
-            if (output.length() > 2048) {
+            if (output.length() > MAX_URI_LENGTH) {
                 return null;
             }
 

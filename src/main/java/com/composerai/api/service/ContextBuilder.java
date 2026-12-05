@@ -172,11 +172,4 @@ public class ContextBuilder {
             }
         }
     }
-
-    /**
-     * @deprecated Use {@link InMemoryEmailContextCache} directly. This alias remains for backward
-     * compatibility and will be removed in a future release.
-     */
-    @Deprecated
-    public static class EmailContextRegistry extends InMemoryEmailContextCache {}
 }

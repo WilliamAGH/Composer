@@ -34,6 +34,8 @@ import org.jsoup.safety.Safelist;
  */
 public final class HtmlConverter {
 
+    private static final int MAX_CONSECUTIVE_BLANK_LINES = 2;
+
     private static final MarkdownRenderer MARKDOWN_RENDERER = new MarkdownRenderer();
 
     private HtmlConverter() {}
@@ -304,7 +306,7 @@ public final class HtmlConverter {
             line = line.replaceAll(" {10,}", " ");
             if (trimmed.isEmpty()) {
                 blankRun++;
-                if (blankRun > 2) continue;
+                if (blankRun > MAX_CONSECUTIVE_BLANK_LINES) continue;
             } else blankRun = 0;
             sb.append(line).append('\n');
         }

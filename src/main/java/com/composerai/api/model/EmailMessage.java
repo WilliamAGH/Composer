@@ -24,6 +24,8 @@ public class EmailMessage {
     private static final String FALLBACK_RECIPIENT_EMAIL = "user@example.com";
 
     private static final String FALLBACK_RECIPIENT_NAME = "InboxAI User";
+    private static final int PREVIEW_MAX_LENGTH = 180;
+    private static final String PREVIEW_ELLIPSIS = "...";
 
     private final String id;
     private final String contextId;
@@ -452,10 +454,10 @@ public class EmailMessage {
             return "";
         }
         String normalized = value.strip();
-        if (normalized.length() <= 180) {
+        if (normalized.length() <= PREVIEW_MAX_LENGTH) {
             return normalized;
         }
-        return normalized.substring(0, Math.min(normalized.length(), 177)) + "...";
+        return normalized.substring(0, PREVIEW_MAX_LENGTH - PREVIEW_ELLIPSIS.length()) + PREVIEW_ELLIPSIS;
     }
 
     private static String normalizeUrl(String candidate) {
