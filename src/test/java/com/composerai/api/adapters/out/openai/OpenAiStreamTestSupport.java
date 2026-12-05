@@ -16,7 +16,7 @@ final class OpenAiStreamTestSupport {
                 .contentIndex(0)
                 .outputIndex(0)
                 .sequenceNumber(0)
-                .itemId("msg-" + Math.abs(content.hashCode()))
+                .itemId("msg-" + Integer.toUnsignedString(content.hashCode()))
                 .logprobs(List.of())
                 .build();
         return ResponseStreamEvent.ofOutputTextDelta(textDelta);

@@ -234,7 +234,7 @@ class OpenAiChatClientTest {
                 ResponseOutputText.builder().text(text).annotations(List.of()).build();
 
         ResponseOutputMessage message = ResponseOutputMessage.builder()
-                .id("msg-" + Math.abs(text.hashCode()))
+                .id("msg-" + Integer.toUnsignedString(text.hashCode()))
                 .content(List.of(ResponseOutputMessage.Content.ofOutputText(outputText)))
                 .status(ResponseOutputMessage.Status.COMPLETED)
                 .build();
@@ -242,7 +242,7 @@ class OpenAiChatClientTest {
         ResponseOutputItem outputItem = ResponseOutputItem.ofMessage(message);
 
         return Response.builder()
-                .id("resp-" + Math.abs(text.hashCode()))
+                .id("resp-" + Integer.toUnsignedString(text.hashCode()))
                 .createdAt(System.currentTimeMillis() / 1000.0)
                 .model("gpt-4o-mini")
                 .error(Optional.empty())
