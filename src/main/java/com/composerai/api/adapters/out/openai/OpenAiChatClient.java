@@ -4,6 +4,7 @@ import com.composerai.api.config.ErrorMessagesProperties;
 import com.composerai.api.config.OpenAiProperties;
 import com.composerai.api.config.ProviderCapabilities;
 import com.composerai.api.domain.model.ChatCompletionCommand;
+import com.composerai.api.domain.model.ReasoningEffortLevel;
 import com.composerai.api.service.email.HtmlConverter;
 import com.composerai.api.shared.ledger.UsageMetrics;
 import com.openai.client.OpenAIClient;
@@ -16,10 +17,10 @@ import java.util.List;
 import java.util.function.Consumer;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
+import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.lang.Nullable;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -255,7 +256,7 @@ public class OpenAiChatClient {
             boolean streaming,
             boolean jsonOutput,
             Boolean thinkingRequested,
-            @Nullable com.composerai.api.domain.model.ReasoningEffortLevel reasoningEffort) {
+            @Nullable ReasoningEffortLevel reasoningEffort) {
         ProviderCapabilities capabilities = openAiProperties.getProviderCapabilities();
         String provider = capabilities == null || capabilities.getType() == null
                 ? "UNKNOWN"

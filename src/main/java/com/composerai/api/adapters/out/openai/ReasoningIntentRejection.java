@@ -19,7 +19,7 @@ public final class ReasoningIntentRejection {
         boolean sawGatewayCode = false;
         for (Throwable current = error; current != null; current = current.getCause()) {
             if (current instanceof OpenAIServiceException serviceException
-                    && serviceException.statusCode() == HttpStatus.UNPROCESSABLE_ENTITY.value()) {
+                    && serviceException.statusCode() == HttpStatus.UNPROCESSABLE_CONTENT.value()) {
                 sawUnprocessableEntity = true;
                 sawGatewayCode |= serviceException
                         .code()

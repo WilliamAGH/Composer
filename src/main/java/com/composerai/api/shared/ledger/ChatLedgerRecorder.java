@@ -4,18 +4,18 @@ import com.composerai.api.adapters.out.openai.OpenAiChatClient;
 import com.composerai.api.application.dto.ChatRequest;
 import com.composerai.api.config.OpenAiProperties;
 import com.composerai.api.util.IdGenerator;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.lang.Nullable;
 import org.springframework.stereotype.Component;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.json.JsonMapper;
 
 /**
  * Assembles {@link ConversationEnvelope}s for chat completions and hands them to
@@ -30,13 +30,13 @@ public class ChatLedgerRecorder {
 
     private final ConversationLedgerService ledgerService;
     private final EmailContextResolver emailContextResolver;
-    private final ObjectMapper objectMapper;
+    private final JsonMapper objectMapper;
     private final OpenAiProperties openAiProperties;
 
     public ChatLedgerRecorder(
             ConversationLedgerService ledgerService,
             EmailContextResolver emailContextResolver,
-            ObjectMapper objectMapper,
+            JsonMapper objectMapper,
             OpenAiProperties openAiProperties) {
         this.ledgerService = ledgerService;
         this.emailContextResolver = emailContextResolver;
@@ -155,7 +155,7 @@ public class ChatLedgerRecorder {
         }
         try {
             return objectMapper.writeValueAsString(ledgerPayload);
-        } catch (JsonProcessingException ignored) {
+        } catch (JacksonException ignored) {
             return null;
         }
     }

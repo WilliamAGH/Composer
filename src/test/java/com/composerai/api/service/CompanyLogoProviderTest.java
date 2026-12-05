@@ -136,7 +136,9 @@ class CompanyLogoProviderTest {
         HttpResponse<byte[]> redirectResponse = mockRedirectResponse(301, googleUri, gstaticRedirectUri.toString());
         HttpResponse<byte[]> imageResponse = mockImageResponse(200, gstaticRedirectUri, "image/png", pngBytes(64, 64));
 
-        when(httpClient.<byte[]>send(any(HttpRequest.class), any())).thenReturn(redirectResponse, imageResponse);
+        when(httpClient.<byte[]>send(any(HttpRequest.class), any()))
+                .thenReturn(redirectResponse)
+                .thenReturn(imageResponse);
 
         Optional<String> resolved = provider.logoUrlForDomain("  BÜCHER.DE  ");
 
@@ -158,7 +160,9 @@ class CompanyLogoProviderTest {
         HttpResponse<byte[]> okParentGoogle = mockImageResponse(200, parentGoogle, "image/png", pngBytes(32, 32));
 
         when(httpClient.<byte[]>send(any(HttpRequest.class), any()))
-                .thenReturn(notFoundSubGoogle, tinyFaviconKit, okParentGoogle);
+                .thenReturn(notFoundSubGoogle)
+                .thenReturn(tinyFaviconKit)
+                .thenReturn(okParentGoogle);
 
         Optional<String> resolved = provider.logoUrlForDomain("Mail.GitHub.com");
 
@@ -174,7 +178,9 @@ class CompanyLogoProviderTest {
         HttpResponse<byte[]> googleRedirect = mockRedirectResponse(301, googleUri, unsafeLocation);
         HttpResponse<byte[]> faviconKit404 = mockStatusResponse(404, faviconKitUri);
 
-        when(httpClient.<byte[]>send(any(HttpRequest.class), any())).thenReturn(googleRedirect, faviconKit404);
+        when(httpClient.<byte[]>send(any(HttpRequest.class), any()))
+                .thenReturn(googleRedirect)
+                .thenReturn(faviconKit404);
 
         Optional<String> resolved = provider.logoUrlForDomain("github.com");
 
@@ -202,7 +208,12 @@ class CompanyLogoProviderTest {
         HttpResponse<byte[]> unsafeFinalResponse =
                 mockImageResponse(200, URI.create("https://127.0.0.1/evil.png"), "image/png", pngBytes(32, 32));
 
-        when(httpClient.<byte[]>send(any(HttpRequest.class), any())).thenReturn(r0, r1, r2, r3, unsafeFinalResponse);
+        when(httpClient.<byte[]>send(any(HttpRequest.class), any()))
+                .thenReturn(r0)
+                .thenReturn(r1)
+                .thenReturn(r2)
+                .thenReturn(r3)
+                .thenReturn(unsafeFinalResponse);
 
         Optional<String> resolved = provider.logoUrlForDomain("github.com");
 

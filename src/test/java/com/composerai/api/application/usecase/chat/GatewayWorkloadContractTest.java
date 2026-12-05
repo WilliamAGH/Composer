@@ -15,7 +15,6 @@ import com.composerai.api.config.OpenAiProperties;
 import com.composerai.api.service.ContextBuilder;
 import com.composerai.api.service.VectorSearchService;
 import com.composerai.api.shared.ledger.ChatLedgerRecorder;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.openai.client.OpenAIClient;
 import com.openai.client.okhttp.OpenAIOkHttpClient;
 import com.sun.net.httpserver.HttpServer;
@@ -32,6 +31,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
+import tools.jackson.databind.json.JsonMapper;
 
 class GatewayWorkloadContractTest {
 
@@ -51,7 +51,7 @@ class GatewayWorkloadContractTest {
             receivedRequests.add(
                     new ReceivedRequest(path, exchange.getRequestHeaders().getFirst("X-User-ID"), requestBody));
             boolean streaming =
-                    new ObjectMapper().readTree(requestBody).path("stream").asBoolean();
+                    JsonMapper.shared().readTree(requestBody).path("stream").asBoolean();
             String responseBody = path.endsWith("/embeddings")
                     ? "{\"object\":\"list\",\"model\":\"local\",\"data\":[{\"object\":\"embedding\",\"index\":0,\"embedding\":[0.1,0.2]}],\"usage\":{\"prompt_tokens\":1,\"total_tokens\":1}}"
                     : streaming
@@ -152,7 +152,7 @@ class GatewayWorkloadContractTest {
         assertTrue(completed.get());
         ReceivedRequest streamedRequest = receivedRequests.remove();
         assertEquals("composer:" + commandKey, streamedRequest.workload());
-        assertTrue(new ObjectMapper()
+        assertTrue(JsonMapper.shared()
                 .readTree(streamedRequest.body())
                 .path("stream")
                 .asBoolean());

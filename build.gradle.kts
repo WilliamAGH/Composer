@@ -1,23 +1,15 @@
 // Gradle build script for Composer API
-// Configures Spring Boot 3.5.16, Java 25, Spotless, and SpotBugs
+// Configures Spring Boot 4.2.0, Java 25, Spotless, and SpotBugs
 plugins {
     java
-    id("org.springframework.boot") version "3.5.16"
+    id("org.springframework.boot") version "4.2.0"
     id("io.spring.dependency-management") version "1.1.7"
-    id("com.diffplug.spotless") version "8.1.0"
+    id("com.diffplug.spotless") version "8.12.0"
     id("com.github.spotbugs") version "6.5.15"
 }
 
 group = "com.composerai"
 version = "0.0.2-SNAPSHOT"
-
-// Security patches above Spring Boot 3.5.16's managed versions, same release lines.
-extra["jackson-bom.version"] = "2.21.8"
-extra["netty.version"] = "4.1.139.Final"
-extra["tomcat.version"] = "10.1.61"
-extra["logback.version"] = "1.5.38"
-// SpotBugs 4.10 needs commons-lang3 Strings (3.18+); Spring Boot 3.5 manages 3.17.0.
-extra["commons-lang3.version"] = "3.21.0"
 
 java {
     toolchain {
@@ -31,7 +23,7 @@ repositories {
 
 dependencies {
     // Spring Boot
-    implementation("org.springframework.boot:spring-boot-starter-web")
+    implementation("org.springframework.boot:spring-boot-starter-webmvc")
     implementation("org.springframework.boot:spring-boot-starter-webflux")
     implementation("org.springframework.boot:spring-boot-starter-thymeleaf")
     implementation("org.springframework.boot:spring-boot-starter-validation")
@@ -39,9 +31,8 @@ dependencies {
     annotationProcessor("org.springframework.boot:spring-boot-configuration-processor")
     developmentOnly("org.springframework.boot:spring-boot-devtools")
 
-    // Jackson
-    implementation("com.fasterxml.jackson.datatype:jackson-datatype-jsr310")
-    implementation("com.fasterxml.jackson.core:jackson-databind")
+    // Jackson 3 (java.time support is built into databind)
+    implementation("tools.jackson.core:jackson-databind")
 
     // OpenAI (manages its own OkHttp dependency)
     implementation("com.openai:openai-java:4.16.1")
@@ -66,11 +57,12 @@ dependencies {
     implementation("com.twelvemonkeys.imageio:imageio-core:3.13.0")
     implementation("com.twelvemonkeys.imageio:imageio-bmp:3.13.0")
 
-    // Dotenv (Spring Boot 3 module)
-    implementation("me.paulschwarz:springboot3-dotenv:5.1.0")
+    // Dotenv (Spring Boot 4 module)
+    implementation("me.paulschwarz:springboot4-dotenv:5.1.0")
 
     // Testing
     testImplementation("org.springframework.boot:spring-boot-starter-test")
+    testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 
     // Spotbugs
@@ -106,7 +98,7 @@ spotless {
     }
     kotlinGradle {
         target("*.gradle.kts")
-        ktlint("1.3.1")
+        ktlint("1.8.0")
     }
 }
 

@@ -8,9 +8,6 @@ import com.composerai.api.domain.model.ReasoningEffortLevel;
 import com.composerai.api.domain.service.ReasoningRequestPolicy;
 import com.composerai.api.util.StringUtils;
 import com.composerai.api.util.TemporalUtils;
-import com.fasterxml.jackson.databind.node.ArrayNode;
-import com.fasterxml.jackson.databind.node.JsonNodeFactory;
-import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.openai.core.JsonValue;
 import com.openai.models.ChatModel;
 import com.openai.models.Reasoning;
@@ -21,8 +18,10 @@ import com.openai.models.responses.ResponseCreateParams;
 import com.openai.models.responses.ResponseInputItem;
 import com.openai.models.responses.ResponseTextConfig;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -125,17 +124,14 @@ final class OpenAiResponseRequestFactory {
             return;
         }
 
-        ObjectNode provider = JsonNodeFactory.instance.objectNode();
+        Map<String, Object> provider = new LinkedHashMap<>();
         if (openAiProperties.getProvider().getSort() != null
                 && !openAiProperties.getProvider().getSort().isBlank()) {
             provider.put("sort", openAiProperties.getProvider().getSort());
         }
-        ArrayNode providerOrder = provider.putArray("order");
-        for (String providerName : openAiProperties.getProvider().getOrder()) {
-            providerOrder.add(providerName);
-        }
+        provider.put("order", List.copyOf(openAiProperties.getProvider().getOrder()));
         provider.put("allow_fallbacks", openAiProperties.getProvider().getAllowFallbacks());
-        builder.putAdditionalBodyProperty("provider", JsonValue.fromJsonNode(provider));
+        builder.putAdditionalBodyProperty("provider", JsonValue.from(provider));
 
         logger.info(
                 "OpenRouter provider routing enabled: order={}, sort={}, allow_fallbacks={}",

@@ -3,7 +3,6 @@ package com.composerai.api.shared.ledger;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.composerai.api.config.AppProperties;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -12,11 +11,11 @@ import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
-import org.springframework.http.converter.json.Jackson2ObjectMapperBuilder;
+import tools.jackson.databind.json.JsonMapper;
 
 class ConversationLedgerServiceTest {
 
-    private final ObjectMapper mapper = Jackson2ObjectMapperBuilder.json().build();
+    private final JsonMapper mapper = JsonMapper.shared();
     private Path tempDir;
 
     @AfterEach

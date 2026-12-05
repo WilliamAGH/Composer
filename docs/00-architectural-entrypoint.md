@@ -10,7 +10,7 @@ This document covers the Spring Boot backend, Svelte/Vite frontend, datasets, bu
                                          |
                                          v
 +------------------+     ingest via   +----------------------+     exposes      +-----------------------+
-| Mailbox Intakes  +----------------->+  Spring Boot 3 Core  +----------------> | REST (/api/**) Layer  |
+| Mailbox Intakes  +----------------->+  Spring Boot 4 Core  +----------------> | REST (/api/**) Layer  |
 | (Gmail, IMAP, etc)|                 |  (Java 25)           |                 | adapters/in/web       |
 +---------+--------+                 +----------+-----------+                 +----+--------------------+
           |                                   |                                   |

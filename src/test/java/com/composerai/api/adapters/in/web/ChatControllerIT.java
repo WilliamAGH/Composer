@@ -19,7 +19,6 @@ import com.composerai.api.config.AiFunctionCatalogProperties;
 import com.composerai.api.controller.SystemController;
 import com.composerai.api.domain.model.ReasoningEffortLevel;
 import com.composerai.api.dto.ChatResponse;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import java.util.concurrent.Executor;
 import java.util.concurrent.ScheduledExecutorService;
 import org.junit.jupiter.api.Test;
@@ -27,13 +26,14 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
 import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.boot.test.context.TestConfiguration;
+import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
+import tools.jackson.databind.json.JsonMapper;
 
 @WebMvcTest({ChatController.class, SystemController.class})
 @Import(ChatControllerIT.TestConfig.class)
@@ -50,7 +50,7 @@ class ChatControllerIT {
     private MockMvc mockMvc;
 
     @Autowired
-    private ObjectMapper objectMapper;
+    private JsonMapper objectMapper;
 
     @MockitoBean
     private ExecuteChatUseCase executeChatUseCase;

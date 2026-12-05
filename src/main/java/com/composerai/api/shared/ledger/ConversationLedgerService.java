@@ -1,7 +1,6 @@
 package com.composerai.api.shared.ledger;
 
 import com.composerai.api.config.AppProperties;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -11,6 +10,7 @@ import java.time.format.DateTimeFormatter;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
+import tools.jackson.databind.json.JsonMapper;
 
 /**
  * Persists {@link ConversationEnvelope} snapshots for later replay. When disabled the service
@@ -23,10 +23,10 @@ public class ConversationLedgerService {
     private static final DateTimeFormatter FILE_SUFFIX =
             DateTimeFormatter.ofPattern("yyyyMMddHHmmssSSS").withZone(ZoneOffset.UTC);
 
-    private final ObjectMapper objectMapper;
+    private final JsonMapper objectMapper;
     private final AppProperties appProperties;
 
-    public ConversationLedgerService(ObjectMapper objectMapper, AppProperties appProperties) {
+    public ConversationLedgerService(JsonMapper objectMapper, AppProperties appProperties) {
         this.objectMapper = objectMapper;
         this.appProperties = appProperties;
     }
