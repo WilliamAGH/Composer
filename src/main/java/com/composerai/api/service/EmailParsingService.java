@@ -9,8 +9,6 @@ import com.composerai.api.service.email.HtmlConverter;
 import com.composerai.api.util.IdGenerator;
 import com.composerai.api.util.StringUtils;
 import com.composerai.api.util.TemporalUtils;
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Files;
@@ -28,6 +26,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
+import tools.jackson.core.type.TypeReference;
+import tools.jackson.databind.json.JsonMapper;
 
 @Service
 public class EmailParsingService {
@@ -38,13 +38,13 @@ public class EmailParsingService {
             DateTimeFormatter.ofPattern("MMM dd, yyyy 'at' h:mm a xxx", Locale.US);
 
     private final EmailContextCache emailContextRegistry;
-    private final ObjectMapper objectMapper;
+    private final JsonMapper objectMapper;
     private final CompanyLogoProvider companyLogoProvider;
     private final AppProperties appProperties;
 
     public EmailParsingService(
             EmailContextCache emailContextRegistry,
-            ObjectMapper objectMapper,
+            JsonMapper objectMapper,
             CompanyLogoProvider companyLogoProvider,
             AppProperties appProperties) {
         this.emailContextRegistry = emailContextRegistry;

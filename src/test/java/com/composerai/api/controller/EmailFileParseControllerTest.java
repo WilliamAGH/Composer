@@ -13,12 +13,12 @@ import com.composerai.api.model.EmailMessage;
 import com.composerai.api.service.CompanyLogoProvider;
 import com.composerai.api.service.ContextBuilder;
 import com.composerai.api.service.EmailParsingService;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import java.nio.charset.StandardCharsets;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.ResponseEntity;
 import org.springframework.mock.web.MockMultipartFile;
+import tools.jackson.databind.json.JsonMapper;
 
 class EmailFileParseControllerTest {
 
@@ -46,7 +46,7 @@ class EmailFileParseControllerTest {
         assertNotNull(body.get("contextId"));
         String contextId = body.get("contextId").toString();
         assertTrue(registry.contextForAi(contextId).isPresent(), "context should be cached");
-        Map<?, ?> emailMessageJson = new ObjectMapper().convertValue(body.get("emailMessage"), Map.class);
+        Map<?, ?> emailMessageJson = JsonMapper.shared().convertValue(body.get("emailMessage"), Map.class);
         assertFalse(emailMessageJson.containsKey("emailBodyRaw"), "emailBodyRaw should not be serialized");
     }
 
@@ -110,7 +110,7 @@ class EmailFileParseControllerTest {
     void parseEmail_withUnsupportedExtension_throwsException() {
         ContextBuilder.EmailContextCache registry = new ContextBuilder.InMemoryEmailContextCache();
         EmailFileParseController controller = new EmailFileParseController(
-                new EmailParsingService(registry, new ObjectMapper(), new CompanyLogoProvider(), new AppProperties()));
+                new EmailParsingService(registry, JsonMapper.shared(), new CompanyLogoProvider(), new AppProperties()));
         MockMultipartFile file = new MockMultipartFile("file", "document.pdf", "application/pdf", new byte[10]);
 
         assertThrows(IllegalArgumentException.class, () -> controller.parseEmail(file));
@@ -120,7 +120,7 @@ class EmailFileParseControllerTest {
     void parseEmail_withReceivedHeaderUsesReceivedDate() throws Exception {
         ContextBuilder.EmailContextCache registry = new ContextBuilder.InMemoryEmailContextCache();
         EmailFileParseController controller = new EmailFileParseController(
-                new EmailParsingService(registry, new ObjectMapper(), new CompanyLogoProvider(), new AppProperties()));
+                new EmailParsingService(registry, JsonMapper.shared(), new CompanyLogoProvider(), new AppProperties()));
         String eml = String.join(
                 "\r\n",
                 "Received: from mail.example.net by inbound.example.net; Wed, 01 Oct 2025 18:45:00 +0530",
@@ -322,7 +322,7 @@ class EmailFileParseControllerTest {
     private EmailFileParseController controllerWithPayload(
             ContextBuilder.EmailContextCache registry, String payload, AppProperties appProperties) {
         EmailParsingService emailParsingService =
-                new EmailParsingService(registry, new ObjectMapper(), new CompanyLogoProvider(), appProperties) {
+                new EmailParsingService(registry, JsonMapper.shared(), new CompanyLogoProvider(), appProperties) {
                     @Override
                     protected String convertEmail(com.composerai.api.service.HtmlToText.Options options) {
                         return payload;

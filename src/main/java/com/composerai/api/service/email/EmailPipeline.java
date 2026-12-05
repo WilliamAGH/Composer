@@ -9,7 +9,6 @@ package com.composerai.api.service.email;
 
 import com.composerai.api.service.HtmlToText;
 import com.composerai.api.util.StringUtils;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.mail.MessagingException;
 import jakarta.mail.Session;
 import jakarta.mail.internet.MailDateFormat;
@@ -29,6 +28,7 @@ import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Properties;
+import tools.jackson.databind.json.JsonMapper;
 
 /**
  * EmailPipeline is a thin orchestrator
@@ -105,7 +105,7 @@ public final class EmailPipeline {
                             : com.composerai.api.service.HtmlToText.normalizeBaseName(options.inputFile);
                     Map<String, Object> doc =
                             EmailDocumentBuilder.buildDocument(id, meta, plain, markdown, html, policies);
-                    return new ObjectMapper().writeValueAsString(doc);
+                    return JsonMapper.shared().writeValueAsString(doc);
                 } else {
                     String metaHeader =
                             options.includeMetadata ? EmailExtractor.buildMetadataHeader(message, options.format) : "";
@@ -140,7 +140,7 @@ public final class EmailPipeline {
                         "suppressUtility", options.suppressUtility);
                 String id = com.composerai.api.service.HtmlToText.normalizeBaseName(options.inputFile);
                 Map<String, Object> doc = EmailDocumentBuilder.buildDocument(id, meta, plain, markdown, html, policies);
-                return new ObjectMapper().writeValueAsString(doc);
+                return JsonMapper.shared().writeValueAsString(doc);
             }
             return HtmlConverter.convertHtml(html, options.format, options.urlsPolicy, options.suppressUtility);
         }

@@ -21,7 +21,8 @@ class GlobalExceptionHandlerTest {
         MockHttpServletRequest request = new MockHttpServletRequest();
         request.setRequestURI("/favicon.ico");
 
-        NoResourceFoundException ex = new NoResourceFoundException(HttpMethod.GET, request.getRequestURI());
+        NoResourceFoundException ex =
+                new NoResourceFoundException(HttpMethod.GET, request.getRequestURI(), request.getRequestURI());
 
         assertThrows(NoResourceFoundException.class, () -> handler.handleResourceNotFound(ex, request));
     }
@@ -31,7 +32,8 @@ class GlobalExceptionHandlerTest {
         MockHttpServletRequest request = new MockHttpServletRequest();
         request.setRequestURI("/api/missing");
 
-        NoResourceFoundException ex = new NoResourceFoundException(HttpMethod.GET, request.getRequestURI());
+        NoResourceFoundException ex =
+                new NoResourceFoundException(HttpMethod.GET, request.getRequestURI(), request.getRequestURI());
 
         var response = handler.handleResourceNotFound(ex, request);
         assertEquals(404, response.getStatusCode().value());

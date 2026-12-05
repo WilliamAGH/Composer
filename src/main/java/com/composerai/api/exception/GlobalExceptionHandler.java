@@ -133,9 +133,9 @@ public class GlobalExceptionHandler {
         }
 
         ErrorResponse errorResponse = new ErrorResponse(
-                "file_too_large", message, HttpStatus.PAYLOAD_TOO_LARGE.value(), request.getRequestURI());
+                "file_too_large", message, HttpStatus.CONTENT_TOO_LARGE.value(), request.getRequestURI());
 
-        return ResponseEntity.status(HttpStatus.PAYLOAD_TOO_LARGE).body(errorResponse);
+        return ResponseEntity.status(HttpStatus.CONTENT_TOO_LARGE).body(errorResponse);
     }
 
     /**

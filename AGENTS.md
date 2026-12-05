@@ -198,7 +198,7 @@ Operational guidance for autonomous contributors extending Composer, an email AI
 Refer to `README.md` for runtime versions and `docs/00-architectural-entrypoint.md` for architectural map.
 
 - Frontend: Svelte + Vite at `frontend/email-client`, served as static assets under `/app/email-client/`.
-- Backend: Java 25 + Spring Boot 3; REST under `/api/**`; typed `@ConfigurationProperties` under `app.` prefix.
+- Backend: Java 25 + Spring Boot 4; REST under `/api/**`; typed `@ConfigurationProperties` under `app.` prefix.
 
 ## Repository Structure
 

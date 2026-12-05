@@ -6,18 +6,18 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import com.composerai.api.config.AiFunctionCatalogProperties;
 import com.composerai.api.config.AppProperties;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import java.time.Duration;
 import java.time.Instant;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
+import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Import;
 import org.springframework.mock.web.MockHttpSession;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.json.JsonMapper;
 
 @WebMvcTest(UiSessionController.class)
 @Import(UiSessionControllerTest.TestConfig.class)
@@ -27,7 +27,7 @@ class UiSessionControllerTest {
     private MockMvc mockMvc;
 
     @Autowired
-    private ObjectMapper objectMapper;
+    private JsonMapper objectMapper;
 
     @Autowired
     private UiNonceService uiNonceService;
@@ -85,7 +85,7 @@ class UiSessionControllerTest {
                 .andExpect(status().isOk())
                 .andReturn();
         JsonNode bodyNode = objectMapper.readTree(mvcCall.getResponse().getContentAsString());
-        return bodyNode.path("uiNonce").asText();
+        return bodyNode.path("uiNonce").asString();
     }
 
     static class TestConfig {

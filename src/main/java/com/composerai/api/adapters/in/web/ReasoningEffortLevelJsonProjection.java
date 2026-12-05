@@ -1,38 +1,35 @@
 package com.composerai.api.adapters.in.web;
 
 import com.composerai.api.domain.model.ReasoningEffortLevel;
-import com.fasterxml.jackson.core.JsonGenerator;
-import com.fasterxml.jackson.core.JsonParser;
-import com.fasterxml.jackson.databind.DeserializationContext;
-import com.fasterxml.jackson.databind.JsonDeserializer;
-import com.fasterxml.jackson.databind.JsonSerializer;
-import com.fasterxml.jackson.databind.SerializerProvider;
-import java.io.IOException;
-import org.springframework.boot.jackson.JsonComponent;
+import org.springframework.boot.jackson.JacksonComponent;
+import tools.jackson.core.JsonGenerator;
+import tools.jackson.core.JsonParser;
+import tools.jackson.databind.DeserializationContext;
+import tools.jackson.databind.SerializationContext;
+import tools.jackson.databind.ValueDeserializer;
+import tools.jackson.databind.ValueSerializer;
 
 /** Projects the framework-free reasoning vocabulary onto Composer's JSON boundary. */
-@JsonComponent
+@JacksonComponent
 public final class ReasoningEffortLevelJsonProjection {
 
     private ReasoningEffortLevelJsonProjection() {}
 
-    public static final class Serializer extends JsonSerializer<ReasoningEffortLevel> {
+    public static final class Serializer extends ValueSerializer<ReasoningEffortLevel> {
 
         @Override
         public void serialize(
                 ReasoningEffortLevel reasoningEffort,
                 JsonGenerator jsonGenerator,
-                SerializerProvider serializerProvider)
-                throws IOException {
+                SerializationContext serializationContext) {
             jsonGenerator.writeString(reasoningEffort.externalName());
         }
     }
 
-    public static final class Deserializer extends JsonDeserializer<ReasoningEffortLevel> {
+    public static final class Deserializer extends ValueDeserializer<ReasoningEffortLevel> {
 
         @Override
-        public ReasoningEffortLevel deserialize(JsonParser jsonParser, DeserializationContext deserializationContext)
-                throws IOException {
+        public ReasoningEffortLevel deserialize(JsonParser jsonParser, DeserializationContext deserializationContext) {
             String effortName = jsonParser.getValueAsString();
             if (effortName == null) {
                 return (ReasoningEffortLevel)
