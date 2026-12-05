@@ -5,7 +5,7 @@ plugins {
     id("org.springframework.boot") version "3.5.16"
     id("io.spring.dependency-management") version "1.1.7"
     id("com.diffplug.spotless") version "8.1.0"
-    id("com.github.spotbugs") version "6.4.8"
+    id("com.github.spotbugs") version "6.5.15"
 }
 
 group = "com.composerai"
@@ -16,6 +16,8 @@ extra["jackson-bom.version"] = "2.21.8"
 extra["netty.version"] = "4.1.139.Final"
 extra["tomcat.version"] = "10.1.61"
 extra["logback.version"] = "1.5.38"
+// SpotBugs 4.10 needs commons-lang3 Strings (3.18+); Spring Boot 3.5 manages 3.17.0.
+extra["commons-lang3.version"] = "3.21.0"
 
 java {
     toolchain {
@@ -72,8 +74,8 @@ dependencies {
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 
     // Spotbugs
-    spotbugs("com.github.spotbugs:spotbugs:4.9.8")
-    spotbugsPlugins("com.h3xstream.findsecbugs:findsecbugs-plugin:1.13.0")
+    spotbugs("com.github.spotbugs:spotbugs:4.10.5")
+    spotbugsPlugins("com.h3xstream.findsecbugs:findsecbugs-plugin:1.14.0")
 }
 
 tasks.withType<Test> {
@@ -109,10 +111,8 @@ spotless {
 }
 
 // SpotBugs configuration
-// TODO: After the Java 25/toolchain migration stabilizes, consider setting ignoreFailures=false again.
-// Keeping ignoreFailures=true for now, while still using excludeFilter=spotbugs-exclude.xml for known noise.
 spotbugs {
-    ignoreFailures.set(true)
+    ignoreFailures.set(false)
     effort.set(com.github.spotbugs.snom.Effort.MAX)
     reportLevel.set(com.github.spotbugs.snom.Confidence.HIGH)
     excludeFilter.set(file("spotbugs-exclude.xml"))
