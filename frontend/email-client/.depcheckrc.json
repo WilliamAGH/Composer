@@ -18,10 +18,6 @@
     "typescript"
   ],
   "skip-missing": true,
-  "detectors": [
-    "importDeclaration"
-  ],
-  "specials": [
-    "svelte"
-  ]
+  "detectors": ["importDeclaration"],
+  "specials": ["bin", "svelte"]
 }
