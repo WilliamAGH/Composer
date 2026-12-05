@@ -4,7 +4,7 @@
  */
 
 import { postJsonValidated, postJsonVoid } from "./sessionNonceClient";
-import { ChatResponsePayloadSchema, type ChatResponsePayload } from "../schemas/catalogSchemas";
+import { ChatReplySchema, type ChatReply } from "../schemas/catalogSchemas";
 import type { ValidationResult } from "../validation/result";
 
 export interface CatalogCommandInvocation {
@@ -40,13 +40,13 @@ export interface DraftContextUpload {
 export async function executeCatalogCommand(
   commandKey: string,
   payload: CatalogCommandInvocation,
-): Promise<ValidationResult<ChatResponsePayload>> {
+): Promise<ValidationResult<ChatReply>> {
   if (!commandKey) {
     throw new Error("commandKey is required");
   }
   return postJsonValidated(
     `/api/catalog-commands/${encodeURIComponent(commandKey)}/execute`,
-    ChatResponsePayloadSchema,
+    ChatReplySchema,
     `catalog-command:${commandKey}`,
     payload,
   );
@@ -67,4 +67,4 @@ export async function uploadDraftContext(payload: DraftContextUpload): Promise<v
 }
 
 // Re-export types for callers
-export type { ChatResponsePayload };
+export type { ChatReply };

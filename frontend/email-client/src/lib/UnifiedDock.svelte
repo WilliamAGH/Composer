@@ -65,7 +65,7 @@
    * Unified dock container - anchored to bottom-left with consistent spacing.
    * @usage - Single dock for all minimized windows/panels to prevent overlap
    * @z-index-warning - Uses var(--z-toolbar-surface, 150) to sit above content but below drawers/modals
-   * @related - WindowManager (compose windows), aiPanelStore (AI panel)
+   * @related - WindowRegistry (compose windows), aiPanelStore (AI panel)
    */
   .unified-dock {
     position: fixed;

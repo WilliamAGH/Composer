@@ -1,13 +1,13 @@
 import { derived, get, type Readable, type Unsubscriber } from "svelte/store";
 import type { SvelteComponent } from "svelte";
 import type { OverlayController } from "../overlay/OverlayController";
-import type { WindowManager } from "../window/windowStore";
+import type { WindowRegistry } from "../window/windowStore";
 import { WindowKind, WindowMode, type WindowDescriptor } from "../window/windowTypes";
 import type { createAiPanelStore } from "../stores/aiPanelStore";
 
 export type DockItemType = "compose" | "panel";
 
-export interface DockItem {
+export interface DockEntry {
   id: string;
   type: DockItemType;
   title: string;
@@ -18,7 +18,7 @@ export interface DockItem {
 }
 
 interface DesktopContentControllerOptions {
-  windowManager: WindowManager;
+  windowManager: WindowRegistry;
   panelStore: ReturnType<typeof createAiPanelStore>;
   overlayController: OverlayController;
   aiPanelTitle: string;
@@ -26,7 +26,7 @@ interface DesktopContentControllerOptions {
 }
 
 export interface DesktopContentController {
-  dockItems: Readable<DockItem[]>;
+  dockItems: Readable<DockEntry[]>;
   dispose: () => void;
 }
 
@@ -49,7 +49,7 @@ export function createDesktopContentController({
         .filter((win) => win.mode === WindowMode.FLOATING && win.kind === WindowKind.COMPOSE)
         .reverse()
         .map(
-          (win): DockItem => ({
+          (win): DockEntry => ({
             id: win.id,
             type: "compose",
             title: win.title,

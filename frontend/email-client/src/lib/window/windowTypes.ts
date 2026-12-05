@@ -21,7 +21,7 @@ export type DraftSnapshot = {
   timestamp: number;
 };
 
-export type ComposeWindowPayload = {
+export type ComposeWindowContent = {
   to: string;
   recipientName: string;
   recipientEmail: string;
@@ -37,7 +37,7 @@ export type ComposeWindowPayload = {
   draftHistory: DraftSnapshot[];
 };
 
-export type SummaryWindowPayload = {
+export type SummaryWindowContent = {
   emailId: string | null;
   html: string;
 };
@@ -49,7 +49,7 @@ export type ComposeWindowDescriptor = {
   minimized: boolean;
   contextId: string | null;
   title: string;
-  payload: ComposeWindowPayload;
+  payload: ComposeWindowContent;
 };
 
 export type SummaryWindowDescriptor = {
@@ -59,7 +59,7 @@ export type SummaryWindowDescriptor = {
   minimized: boolean;
   contextId: string | null;
   title: string;
-  payload: SummaryWindowPayload;
+  payload: SummaryWindowContent;
 };
 
 export type WindowDescriptor = ComposeWindowDescriptor | SummaryWindowDescriptor;
@@ -79,7 +79,7 @@ export function createWindowId() {
   return fallbackUuid();
 }
 
-export type ComposeWindowOverrides = Partial<ComposeWindowPayload> & {
+export type ComposeWindowOverrides = Partial<ComposeWindowContent> & {
   title?: string;
   recipientName?: string;
   recipientEmail?: string;

@@ -1,15 +1,13 @@
 import type { FrontendEmailMessage } from "./emailUtils";
 
-export type FilterableEmail = FrontendEmailMessage;
-
-export type FolderResolver<T extends FilterableEmail = FilterableEmail> = (
+export type FolderResolver<T extends FrontendEmailMessage = FrontendEmailMessage> = (
   message: T,
 ) => string | null | undefined;
 
 /**
  * Returns true when the message belongs in the currently selected mailbox bucket.
  */
-export function matchesMailbox<T extends FilterableEmail>(
+export function matchesMailbox<T extends FrontendEmailMessage>(
   mailbox: string | null | undefined,
   email: T,
   folderResolver?: FolderResolver<T>,
@@ -41,7 +39,7 @@ export function matchesMailbox<T extends FilterableEmail>(
 /**
  * Applies the active mailbox filter first, then performs a simple substring search across subject/from/preview.
  */
-export function filterEmailsByMailbox<T extends FilterableEmail>(
+export function filterEmailsByMailbox<T extends FrontendEmailMessage>(
   emails: T[],
   mailbox: string | null | undefined,
   searchQuery: string | null | undefined,

@@ -72,7 +72,7 @@ export type ChatResponseEmailContext = z.infer<typeof ChatResponseEmailContextSc
 /**
  * Schema for chat command response payload.
  */
-export const ChatResponsePayloadSchema = z.object({
+export const ChatReplySchema = z.object({
   response: z.string().nullish(),
   sanitizedHtml: z.string().nullish(),
   sanitizedHTML: z.string().nullish(),
@@ -85,4 +85,4 @@ export const ChatResponsePayloadSchema = z.object({
   renderedHtml: z.string().nullish(),
 });
 
-export type ChatResponsePayload = z.infer<typeof ChatResponsePayloadSchema>;
+export type ChatReply = z.infer<typeof ChatReplySchema>;

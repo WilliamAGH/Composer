@@ -4,7 +4,7 @@ import {
   WindowKind,
   type ComposeWindowDescriptor,
 } from "../window/windowTypes";
-import type { WindowManager } from "../window/windowStore";
+import type { WindowRegistry } from "../window/windowStore";
 import { mergeDefaultArgs, resolveDefaultInstruction, getFunctionMeta } from "./aiCatalog";
 import { parseSubjectAndBody } from "./emailUtils";
 import { normalizeReplySubject } from "./emailSubjectPrefixHandler";
@@ -15,7 +15,7 @@ import type {
   AiFunctionSummary,
   AiFunctionVariantSummary,
 } from "../schemas/catalogSchemas";
-import { uploadDraftContext, type ChatResponsePayload } from "./catalogCommandClient";
+import { uploadDraftContext, type ChatReply } from "./catalogCommandClient";
 import type { FrontendEmailMessage } from "./emailUtils";
 
 type CatalogStore = Readable<AiFunctionCatalogDto | null>;
@@ -26,7 +26,7 @@ type CallAiCommandFn = (
   command: string,
   instruction: string,
   options: Record<string, unknown>,
-) => Promise<ChatResponsePayload | null>;
+) => Promise<ChatReply | null>;
 
 /**
  * Centralizes AI-command handling so App.svelte can delegate compose/summary logic. By isolating this in
@@ -47,7 +47,7 @@ export async function handleAiCommand({
   instructionOverride?: string | null;
   selectedEmail: SelectedEmail;
   catalogStore: CatalogStore;
-  windowManager: WindowManager;
+  windowManager: WindowRegistry;
   callAiCommand: CallAiCommandFn;
   ensureCatalogLoaded: () => Promise<boolean>;
 }) {
@@ -135,7 +135,7 @@ export async function handleAiCommand({
 }
 
 function findMatchingComposeWindow(
-  windowManager: WindowManager,
+  windowManager: WindowRegistry,
   contextId: string | null,
 ): ComposeWindowDescriptor | null {
   const openWindows = get(windowManager.windows);
@@ -166,7 +166,7 @@ async function draftWithAi({
   fn: AiFunctionSummary;
   variant: AiFunctionVariantSummary | null;
   instructionOverride?: string | null;
-  windowManager: WindowManager;
+  windowManager: WindowRegistry;
   callAiCommand: CallAiCommandFn;
   commandArgs: Record<string, unknown> | null;
   recipientContext?: { name?: string; email?: string } | null;
@@ -265,7 +265,7 @@ export async function ensureDraftContext({
   recipientContext,
   fallbackEmail,
 }: {
-  windowManager: WindowManager;
+  windowManager: WindowRegistry;
   windowConfig: ComposeWindowDescriptor;
   draft: string;
   subject: string;
@@ -332,7 +332,7 @@ export async function runComposeWindowAi({
   resolveEmailById,
   selectedEmail,
 }: {
-  windowManager: WindowManager;
+  windowManager: WindowRegistry;
   windowConfig: ComposeWindowDescriptor | null;
   detail: {
     command: string;

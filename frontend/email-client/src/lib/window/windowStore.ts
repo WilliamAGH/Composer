@@ -12,7 +12,7 @@ export interface WindowManagerError {
   at: number;
 }
 
-export interface WindowManager {
+export interface WindowRegistry {
   windows: Writable<WindowDescriptor[]>;
   floating: Readable<WindowDescriptor[]>;
   docked: Readable<WindowDescriptor[]>;
@@ -50,7 +50,7 @@ const DRAFT_HISTORY_LIMIT = 5;
 export function createWindowManager({
   maxFloating = 4,
   maxDocked = 3,
-}: WindowManagerConfig = {}): WindowManager {
+}: WindowManagerConfig = {}): WindowRegistry {
   const windows = writable<WindowDescriptor[]>([]);
   const lastError = writable<WindowManagerError | null>(null);
 

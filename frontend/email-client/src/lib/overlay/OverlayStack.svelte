@@ -1,12 +1,12 @@
 <script lang="ts">
   import { onDestroy } from 'svelte';
   import Portal from '../components/Portal.svelte';
-  import type { OverlayController, OverlayStackItem } from './OverlayController';
+  import type { OverlayController, OverlayStackEntry } from './OverlayController';
 
   export let controller: OverlayController | null = null;
   export let target = 'overlay-root';
 
-  let overlays: OverlayStackItem[] = [];
+  let overlays: OverlayStackEntry[] = [];
   let unsubscribe: (() => void) | null = null;
   let currentController: OverlayController | null = null;
 

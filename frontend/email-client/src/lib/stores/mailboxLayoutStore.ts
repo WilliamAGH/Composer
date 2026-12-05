@@ -20,10 +20,10 @@ import {
 
 type Message = FrontendEmailMessage;
 type FolderMap = Record<string, string>;
-type SnapshotPayload = MailboxStateSnapshot | MessageMoveResult | null;
+type InitialMailboxSnapshot = MailboxStateSnapshot | MessageMoveResult | null;
 
 /** Shape for draft session data passed to saveDraftSession. */
-interface DraftSessionPayload {
+interface DraftSessionInput {
   id: string;
   to?: string;
   subject?: string;
@@ -74,7 +74,7 @@ export function createMailboxLayoutStore(
   /**
    * Replaces the entire mailbox contents with a snapshot from the backend.
    */
-  function initializeSnapshot(snapshot: SnapshotPayload) {
+  function initializeSnapshot(snapshot: InitialMailboxSnapshot) {
     if (!snapshot) return;
     const sourceEmails = Array.isArray(snapshot.emails) ? snapshot.emails : snapshot.messages || [];
     const nextEmails = normalizeMessages(sourceEmails);
@@ -192,7 +192,7 @@ export function createMailboxLayoutStore(
   /**
    * Applies the server's authoritative snapshot after a move completes.
    */
-  function reconcileMailboxMoveResult(payload: SnapshotPayload) {
+  function reconcileMailboxMoveResult(payload: InitialMailboxSnapshot) {
     if (!payload) return;
     if (payload.messages) {
       hydrateEmails(payload.messages, payload.effectiveFolders || null);
@@ -285,7 +285,7 @@ export function createMailboxLayoutStore(
   /**
    * Persists an in-progress compose window as a draft entry.
    */
-  function saveDraftSession(draft: DraftSessionPayload | null) {
+  function saveDraftSession(draft: DraftSessionInput | null) {
     if (!draft || !draft.id) return;
     const normalizedDraft = normalizeDraftMessage(draft);
     updateEmailsAndCounts((list) => {

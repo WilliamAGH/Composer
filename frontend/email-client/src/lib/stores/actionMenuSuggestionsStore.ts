@@ -1,11 +1,15 @@
 import { writable, type Writable } from "svelte/store";
+import { z } from "zod/v4";
 import {
   ACTION_MENU_COMMAND_KEY,
   DEFAULT_ACTION_OPTIONS,
   type ActionMenuOption,
 } from "../constants/catalogActions";
 import { dispatchClientWarning } from "../services/sessionNonceClient";
-import type { ChatResponsePayload } from "../services/catalogCommandClient";
+import type { ChatReply } from "../services/catalogCommandClient";
+
+const MAX_OPTION_LABEL_WORDS = 3;
+const OptionRecordSchema = z.record(z.string(), z.unknown());
 
 type EmailSummary = {
   id?: string | null;
@@ -20,7 +24,7 @@ type CallCatalogCommandFn = (
   commandKey: string,
   instruction: string,
   options: Record<string, unknown>,
-) => Promise<ChatResponsePayload | null>;
+) => Promise<ChatReply | null>;
 
 interface ActionMenuStoreConfig {
   ensureCatalogReady: () => Promise<boolean>;
@@ -101,7 +105,7 @@ export function createActionMenuSuggestionsStore({
     return `Subject: ${subject}\nFrom: ${from}\nPreview: ${preview || "No preview provided."}\nFocus on concise, high-value actions.`;
   }
 
-  function parseResponse(catalogResponse: ChatResponsePayload | null): ActionMenuParseResult {
+  function parseResponse(catalogResponse: ChatReply | null): ActionMenuParseResult {
     const raw = typeof catalogResponse?.response === "string" ? catalogResponse.response : null;
     const fallbackHtml =
       typeof catalogResponse?.sanitizedHtml === "string" ? catalogResponse.sanitizedHtml : null;
@@ -126,12 +130,13 @@ export function createActionMenuSuggestionsStore({
   }
 
   function sanitizeOption(option: unknown): GeneratedActionMenuOption | null {
-    if (!option || typeof option !== "object") return null;
-    const optionRecord = option as Record<string, unknown>;
+    const parsedOption = OptionRecordSchema.safeParse(option);
+    if (!parsedOption.success) return null;
+    const optionRecord = parsedOption.data;
     const rawLabel = typeof optionRecord.label === "string" ? optionRecord.label.trim() : "";
     if (!rawLabel) return null;
     const words = rawLabel.split(/\s+/).filter(Boolean);
-    if (words.length === 0 || words.length > 3) return null;
+    if (words.length === 0 || words.length > MAX_OPTION_LABEL_WORDS) return null;
     const actionTypeRaw =
       typeof optionRecord.actionType === "string" ? optionRecord.actionType : "";
     const normalizedType = actionTypeRaw.toLowerCase();

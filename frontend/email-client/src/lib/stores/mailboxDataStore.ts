@@ -22,10 +22,10 @@ type Message = FrontendEmailMessage;
 type FolderCounts = Record<string, number>;
 
 /** Shape for snapshot data passed to initializeSnapshot. */
-type SnapshotPayload = MailboxStateSnapshot | MessageMoveResult | null;
+type InitialMailboxSnapshot = MailboxStateSnapshot | MessageMoveResult | null;
 
 /** Shape for draft session data passed to saveDraftSession. */
-interface DraftSessionPayload {
+interface DraftSessionInput {
   id: string;
   to?: string;
   subject?: string;
@@ -43,7 +43,7 @@ export interface MailboxDataStore {
     pendingMoves: Readable<Set<string>>;
     moveErrors: Readable<Record<string, string>>;
   };
-  initializeSnapshot: (snapshot: SnapshotPayload) => void;
+  initializeSnapshot: (snapshot: InitialMailboxSnapshot) => void;
   hydrateEmails: (
     nextEmails: unknown[],
     effectiveFoldersOverride?: Record<string, string> | null,
@@ -56,7 +56,7 @@ export interface MailboxDataStore {
     messageId: string;
     targetFolderId: string;
   }) => Promise<MessageMoveResult | null>;
-  saveDraftSession: (draft: DraftSessionPayload | null) => void;
+  saveDraftSession: (draft: DraftSessionInput | null) => void;
   markDraftAsSent: (draftId: string) => void;
   deleteDraftMessage: (draftId: string) => void;
   resolveFolderForMessage: (message: Message | null) => string;
@@ -90,7 +90,7 @@ export function createMailboxDataStore(
       ),
   );
 
-  function initializeSnapshot(snapshot: SnapshotPayload) {
+  function initializeSnapshot(snapshot: InitialMailboxSnapshot) {
     if (!snapshot) return;
     const nextEmails = normalizeMessages(snapshot.emails ?? snapshot.messages ?? []);
     emails.set(nextEmails);
@@ -197,7 +197,7 @@ export function createMailboxDataStore(
     }
   }
 
-  function saveDraftSession(draft: DraftSessionPayload | null) {
+  function saveDraftSession(draft: DraftSessionInput | null) {
     if (!draft || !draft.id) return;
     const normalizedDraft = normalizeDraftMessage(draft);
     updateEmailsAndCounts((list) => {

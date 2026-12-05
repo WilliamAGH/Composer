@@ -75,9 +75,8 @@ export type EmailMessage = z.infer<typeof EmailMessageSchema>;
  */
 export function extractEmailRecordId(raw: unknown): string {
   if (typeof raw === "object" && raw !== null && "id" in raw) {
-    const idValue = (raw as Record<string, unknown>).id;
-    if (typeof idValue === "string") {
-      return idValue;
+    if (typeof raw.id === "string") {
+      return raw.id;
     }
   }
   return "unknown-email";

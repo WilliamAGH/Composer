@@ -7,7 +7,7 @@ import {
   type OverlaySourceConfig,
 } from "./OverlayRegistry";
 
-export interface OverlayStackItem extends OverlayInstance {
+export interface OverlayStackEntry extends OverlayInstance {
   key: string;
   presenter: OverlayPresenter;
   priority: number;
@@ -16,7 +16,7 @@ export interface OverlayStackItem extends OverlayInstance {
 export interface OverlayController {
   registerOverlay: (config: OverlaySourceConfig) => () => void;
   unregisterOverlay: (key: string) => void;
-  overlays: Readable<OverlayStackItem[]>;
+  overlays: Readable<OverlayStackEntry[]>;
 }
 
 export function createOverlayController(): OverlayController {
@@ -28,7 +28,7 @@ export function createOverlayController(): OverlayController {
       .sort((a, b) => a.priority - b.priority)
       .flatMap((entry) =>
         entry.instances.map(
-          (instance): OverlayStackItem => ({
+          (instance): OverlayStackEntry => ({
             ...instance,
             key: entry.key,
             presenter: entry.presenter,

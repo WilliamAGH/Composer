@@ -15,12 +15,12 @@ const DEFAULT_API_ERROR_MESSAGE = "Request failed";
 const SESSION_EXPIRED_MESSAGE = "Session expired";
 const RELOAD_ACTION_LABEL = "Reload page";
 const DEFAULT_RELOAD_URL = "https://composer.email";
+const HTTP_STATUS_FORBIDDEN = 403;
 
 function extractErrorMessage(raw: unknown, status: number): string {
   if (typeof raw === "object" && raw !== null) {
-    const asRecord = raw as Record<string, unknown>;
-    if (typeof asRecord.message === "string") return asRecord.message;
-    if (typeof asRecord.error === "string") return asRecord.error;
+    if ("message" in raw && typeof raw.message === "string") return raw.message;
+    if ("error" in raw && typeof raw.error === "string") return raw.error;
   }
   return `HTTP ${status}`;
 }
@@ -117,7 +117,7 @@ async function fetchWithNonce(url: string, init: JsonRequestInit = {}, allowRetr
   attachSessionHeaders(headers);
   const response = await fetch(url, { ...init, headers });
 
-  if (response.status === 403 && allowRetry) {
+  if (response.status === HTTP_STATUS_FORBIDDEN && allowRetry) {
     try {
       await refreshUiNonce();
     } catch (refreshError) {

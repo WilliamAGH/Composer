@@ -1,6 +1,8 @@
 import type { FrontendEmailMessage } from "./emailUtils";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const MAX_CONSECUTIVE_BLANK_LINES = 2;
+const MIN_DIVIDER_LENGTH = 3;
 
 export type Recipient = { name: string; email: string };
 
@@ -43,9 +45,8 @@ export function parseRecipientInput(value: string | null | undefined): Recipient
   }
   const bracketMatch = trimmed.match(/^(.*?)\s*<([^>]+)>$/);
   if (bracketMatch) {
-    const name = (bracketMatch[1] || "").trim();
-    const email = (bracketMatch[2] || "").trim();
-    return { name, email };
+    const [, rawName, rawEmail] = bracketMatch;
+    return { name: (rawName || "").trim(), email: (rawEmail || "").trim() };
   }
   if (EMAIL_REGEX.test(trimmed)) {
     return { name: "", email: trimmed };
@@ -185,7 +186,7 @@ function sanitizeQuotedContextBlock(input: string | null | undefined) {
     }
     if (trimmed.length === 0) {
       blankRun += 1;
-      if (blankRun > 2) continue;
+      if (blankRun > MAX_CONSECUTIVE_BLANK_LINES) continue;
       kept.push("");
       continue;
     }
@@ -202,6 +203,6 @@ function isDividerLine(line: string) {
   if (!line) return false;
   const withoutQuote = line.replace(/^>+\s*/, "");
   const normalized = withoutQuote.replace(/\s+/g, "").replace(/[\u200B-\u200D\uFEFF]/g, "");
-  if (normalized.length >= 3 && /^[-*_]+$/.test(normalized)) return true;
+  if (normalized.length >= MIN_DIVIDER_LENGTH && /^[-*_]+$/.test(normalized)) return true;
   return false;
 }

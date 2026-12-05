@@ -24,6 +24,9 @@ const AVATAR_COLORS = [
   "bg-amber-500",
 ];
 
+/** Number of characters in a generated avatar monogram. */
+const INITIALS_LENGTH = 2;
+
 /**
  * Simple string hash function for deterministic color selection.
  * Same input always produces the same hash.
@@ -61,12 +64,12 @@ function extractInitials(name: string | null | undefined, email: string | null |
     .split(/\s+/)
     .filter((part) => part.length > 0);
 
-  if (parts.length >= 2) {
+  if (parts.length >= INITIALS_LENGTH) {
     // Two or more parts: take first char of first two parts
     return (parts[0][0] + parts[1][0]).toUpperCase();
-  } else if (parts.length === 1 && parts[0].length >= 2) {
+  } else if (parts.length === 1 && parts[0].length >= INITIALS_LENGTH) {
     // Single part with 2+ chars: take first two chars
-    return parts[0].substring(0, 2).toUpperCase();
+    return parts[0].substring(0, INITIALS_LENGTH).toUpperCase();
   } else if (parts.length === 1 && parts[0].length === 1) {
     // Single char: duplicate it
     return (parts[0][0] + parts[0][0]).toUpperCase();

@@ -40,9 +40,9 @@ function extractLeadingPrefixes(text: string) {
   while (true) {
     const m = s.match(rx);
     if (!m) break;
-    // m[2] is the base token (re, r, fwd, fw)
-    tokens.push(m[2]);
-    s = s.slice(m[0].length);
+    const [fullMatch, , baseToken] = m; // baseToken is the base token (re, r, fwd, fw)
+    tokens.push(baseToken);
+    s = s.slice(fullMatch.length);
   }
   // Trim any leading separators left behind (defensive)
   s = s.replace(/^(\s*[:-])+\s*/, "");

@@ -14,6 +14,9 @@
  */
 import type { EmailMessage } from "../schemas/emailSchemas";
 
+const PREVIEW_MAX_LENGTH = 180;
+const PREVIEW_ELLIPSIS = "...";
+
 export type FrontendEmailMessage = ReturnType<typeof mapEmailMessage>;
 
 type MessageLike = Partial<EmailMessage> & {
@@ -66,7 +69,9 @@ export function coalescePreview(message: MessageLike) {
       : "";
   if (!text) return "";
   const normalized = text.replace(/\s+/g, " ");
-  return normalized.length <= 180 ? normalized : `${normalized.slice(0, 177)}...`;
+  return normalized.length <= PREVIEW_MAX_LENGTH
+    ? normalized
+    : `${normalized.slice(0, PREVIEW_MAX_LENGTH - PREVIEW_ELLIPSIS.length)}${PREVIEW_ELLIPSIS}`;
 }
 
 export function parseSubjectAndBody(text: string | null | undefined) {
