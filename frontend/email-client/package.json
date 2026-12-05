@@ -1,14 +1,11 @@
 {
   "name": "Composer",
-  "description": "AI email that drafts and manages your mailbox",
   "version": "0.1.2",
   "private": true,
-  "license": "SEE LICENSE IN ../../LICENSE.md",
+  "description": "AI email that drafts and manages your mailbox",
   "homepage": "https://composer.email",
+  "license": "SEE LICENSE IN ../../LICENSE.md",
   "type": "module",
-  "engines": {
-    "node": "24.22.1"
-  },
   "scripts": {
     "dev": "npm run dev:css & vite",
     "dev:css": "tailwindcss -i ./src/app.css -o ./src/generated/tailwind.css --content './src/**/*.{js,ts,svelte}' --watch",
@@ -56,19 +53,26 @@
     "vite": "^7.3.7"
   },
   "overrides": {
-    "esbuild": "0.25.0",
-    "sucrase": "3.35.1",
     "@tailwindcss/typography": {
       "postcss-selector-parser": "^6.1.5"
+    },
+    "esbuild": "0.25.0",
+    "oxfmt": {
+      "tinypool": "2.1.2"
     },
     "postcss-nested": {
       "postcss-selector-parser": "^6.1.5"
     },
+    "sucrase": "3.35.1",
     "tailwindcss": {
       "postcss-selector-parser": "^6.1.5"
-    },
-    "oxfmt": {
-      "tinypool": "2.1.2"
     }
+  },
+  "engines": {
+    "node": "24.22.1"
+  },
+  "allowScripts": {
+    "@ast-grep/cli": true,
+    "esbuild": false
   }
 }
