@@ -16,7 +16,8 @@ import jakarta.validation.Valid;
 import java.util.Map;
 import java.util.concurrent.Executor;
 import java.util.concurrent.ScheduledExecutorService;
-import lombok.extern.slf4j.Slf4j;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -30,10 +31,11 @@ import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
  * Controller for handling AI chat interactions via REST and SSE streams.
  * Manages conversation flow, heartbeat mechanisms for SSE, and event routing.
  */
-@Slf4j
 @RestController
 @RequestMapping("/api/chat")
 public class ChatController {
+
+    private static final Logger log = LoggerFactory.getLogger(ChatController.class);
 
     private static final String HEARTBEAT_COMMENT = "heartbeat";
     private static final String STREAM_START_COMMENT = "stream-start";

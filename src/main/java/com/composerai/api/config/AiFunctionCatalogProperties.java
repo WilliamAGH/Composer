@@ -5,16 +5,12 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
-import lombok.Getter;
-import lombok.Setter;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
 /**
  * Binds {@code ai.functions.*} properties into structured definitions that drive the AI helpers.
  * This replaces ad-hoc prompt constants so both backend and frontend consume a unified catalog.
  */
-@Getter
-@Setter
 @ConfigurationProperties(prefix = "ai.functions")
 public class AiFunctionCatalogProperties {
 
@@ -31,8 +27,6 @@ public class AiFunctionCatalogProperties {
         return normalized;
     }
 
-    @Getter
-    @Setter
     public static class DefinitionProperties {
         private String label;
         private String description;
@@ -47,15 +41,141 @@ public class AiFunctionCatalogProperties {
         private List<String> scopes = List.of("panel");
         private Map<String, String> defaultArgs = new LinkedHashMap<>();
         private Map<String, VariantProperties> variants = new LinkedHashMap<>();
+
+        public String getLabel() {
+            return label;
+        }
+
+        public void setLabel(String label) {
+            this.label = label;
+        }
+
+        public String getDescription() {
+            return description;
+        }
+
+        public void setDescription(String description) {
+            this.description = description;
+        }
+
+        public AiFunctionDefinition.Category getCategory() {
+            return category;
+        }
+
+        public void setCategory(AiFunctionDefinition.Category category) {
+            this.category = category;
+        }
+
+        public String getPromptTemplate() {
+            return promptTemplate;
+        }
+
+        public void setPromptTemplate(String promptTemplate) {
+            this.promptTemplate = promptTemplate;
+        }
+
+        public String getDefaultInstruction() {
+            return defaultInstruction;
+        }
+
+        public void setDefaultInstruction(String defaultInstruction) {
+            this.defaultInstruction = defaultInstruction;
+        }
+
+        public AiFunctionDefinition.OutputFormat getOutputFormat() {
+            return outputFormat;
+        }
+
+        public void setOutputFormat(AiFunctionDefinition.OutputFormat outputFormat) {
+            this.outputFormat = outputFormat;
+        }
+
+        public AiFunctionDefinition.SubjectMode getSubjectMode() {
+            return subjectMode;
+        }
+
+        public void setSubjectMode(AiFunctionDefinition.SubjectMode subjectMode) {
+            this.subjectMode = subjectMode;
+        }
+
+        public AiFunctionDefinition.ContextStrategy getContextStrategy() {
+            return contextStrategy;
+        }
+
+        public void setContextStrategy(AiFunctionDefinition.ContextStrategy contextStrategy) {
+            this.contextStrategy = contextStrategy;
+        }
+
+        public boolean isPrimary() {
+            return primary;
+        }
+
+        public void setPrimary(boolean primary) {
+            this.primary = primary;
+        }
+
+        public List<String> getScopes() {
+            return scopes;
+        }
+
+        public void setScopes(List<String> scopes) {
+            this.scopes = scopes;
+        }
+
+        public Map<String, String> getDefaultArgs() {
+            return defaultArgs;
+        }
+
+        public void setDefaultArgs(Map<String, String> defaultArgs) {
+            this.defaultArgs = defaultArgs;
+        }
+
+        public Map<String, VariantProperties> getVariants() {
+            return variants;
+        }
+
+        public void setVariants(Map<String, VariantProperties> variants) {
+            this.variants = variants;
+        }
     }
 
-    @Getter
-    @Setter
     public static class VariantProperties {
         private String label;
         private String promptTemplate;
         private String defaultInstruction;
         private Map<String, String> defaultArgs = new LinkedHashMap<>();
+
+        public String getLabel() {
+            return label;
+        }
+
+        public void setLabel(String label) {
+            this.label = label;
+        }
+
+        public String getPromptTemplate() {
+            return promptTemplate;
+        }
+
+        public void setPromptTemplate(String promptTemplate) {
+            this.promptTemplate = promptTemplate;
+        }
+
+        public String getDefaultInstruction() {
+            return defaultInstruction;
+        }
+
+        public void setDefaultInstruction(String defaultInstruction) {
+            this.defaultInstruction = defaultInstruction;
+        }
+
+        public Map<String, String> getDefaultArgs() {
+            return defaultArgs;
+        }
+
+        public void setDefaultArgs(Map<String, String> defaultArgs) {
+            this.defaultArgs = defaultArgs;
+        }
     }
 
     private static Map<String, DefinitionProperties> defaultDefinitions() {
@@ -241,5 +361,13 @@ Formatting rules:
         properties.setDefaultInstruction(defaultInstruction);
         properties.setDefaultArgs(defaultArgs);
         return properties;
+    }
+
+    public Map<String, DefinitionProperties> getDefinitions() {
+        return definitions;
+    }
+
+    public void setDefinitions(Map<String, DefinitionProperties> definitions) {
+        this.definitions = definitions;
     }
 }

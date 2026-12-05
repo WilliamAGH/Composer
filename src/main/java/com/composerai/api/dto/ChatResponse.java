@@ -5,11 +5,7 @@ import com.fasterxml.jackson.annotation.JsonAlias;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import java.time.LocalDateTime;
 import java.util.List;
-import lombok.Data;
-import lombok.NoArgsConstructor;
 
-@Data
-@NoArgsConstructor
 public class ChatResponse {
 
     private String response;
@@ -20,6 +16,8 @@ public class ChatResponse {
     private String intent;
     private String userMessageId;
     private String assistantMessageId;
+
+    public ChatResponse() {}
 
     // Custom constructors for initialization with timestamp and sanitized HTML
     public ChatResponse(
@@ -58,7 +56,6 @@ public class ChatResponse {
         this.assistantMessageId = assistantMessageId;
     }
 
-    // Override Lombok-generated getter/setter for sanitizedHtml to apply StringUtils.safe()
     @JsonProperty("sanitizedHtml")
     public String getSanitizedHtml() {
         return StringUtils.safe(sanitizedHtml);
@@ -74,6 +71,62 @@ public class ChatResponse {
     @JsonProperty("renderedHtml")
     public String getRenderedHtml() {
         return getSanitizedHtml();
+    }
+
+    public String getResponse() {
+        return response;
+    }
+
+    public void setResponse(String response) {
+        this.response = response;
+    }
+
+    public String getConversationId() {
+        return conversationId;
+    }
+
+    public void setConversationId(String conversationId) {
+        this.conversationId = conversationId;
+    }
+
+    public List<EmailContext> getEmailContext() {
+        return emailContext;
+    }
+
+    public void setEmailContext(List<EmailContext> emailContext) {
+        this.emailContext = emailContext;
+    }
+
+    public LocalDateTime getTimestamp() {
+        return timestamp;
+    }
+
+    public void setTimestamp(LocalDateTime timestamp) {
+        this.timestamp = timestamp;
+    }
+
+    public String getIntent() {
+        return intent;
+    }
+
+    public void setIntent(String intent) {
+        this.intent = intent;
+    }
+
+    public String getUserMessageId() {
+        return userMessageId;
+    }
+
+    public void setUserMessageId(String userMessageId) {
+        this.userMessageId = userMessageId;
+    }
+
+    public String getAssistantMessageId() {
+        return assistantMessageId;
+    }
+
+    public void setAssistantMessageId(String assistantMessageId) {
+        this.assistantMessageId = assistantMessageId;
     }
 
     public record EmailContext(

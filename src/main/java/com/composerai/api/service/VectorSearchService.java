@@ -18,16 +18,18 @@ import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 import java.util.stream.IntStream;
-import lombok.extern.slf4j.Slf4j;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 /**
  * Service for performing semantic vector searches against the Qdrant database.
  * Retrieves email contexts relevant to a query vector.
  */
-@Slf4j
 @Service
 public class VectorSearchService {
+
+    private static final Logger log = LoggerFactory.getLogger(VectorSearchService.class);
 
     private static final int SEARCH_TIMEOUT_SECONDS = 10;
     private static final String DEFAULT_SUBJECT = "No Subject";

@@ -1,7 +1,5 @@
 package com.composerai.api.config;
 
-import lombok.Getter;
-import lombok.Setter;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.Configuration;
 
@@ -16,16 +14,12 @@ import org.springframework.context.annotation.Configuration;
  *     insights:
  *       prompt: "..."
  */
-@Getter
-@Setter
 @Configuration
 @ConfigurationProperties(prefix = "magic-email")
 public class MagicEmailProperties {
 
     private Insights insights = new Insights();
 
-    @Getter
-    @Setter
     public static class Insights {
         private String prompt = """
             Analyze the email provided in the context above and extract concrete, actionable insights:
@@ -48,5 +42,21 @@ public class MagicEmailProperties {
             - If a section doesn't apply (e.g., no deadlines mentioned), say "None mentioned in email" rather than making up generic advice.
             - DO NOT include any URLs or links in your response. Reference content descriptively instead (e.g., "the registration form" not "https://...").
             - Focus on the key information and actions, not the technical details like URLs.""";
+
+        public String getPrompt() {
+            return prompt;
+        }
+
+        public void setPrompt(String prompt) {
+            this.prompt = prompt;
+        }
+    }
+
+    public Insights getInsights() {
+        return insights;
+    }
+
+    public void setInsights(Insights insights) {
+        this.insights = insights;
     }
 }

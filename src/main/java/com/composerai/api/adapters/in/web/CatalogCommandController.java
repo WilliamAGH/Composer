@@ -9,7 +9,8 @@ import com.composerai.api.util.StringUtils;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
-import lombok.extern.slf4j.Slf4j;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -23,10 +24,11 @@ import org.springframework.web.server.ResponseStatusException;
  * Dedicated REST controller for catalog-driven AI commands so toolbar/automation flows can
  * issue deterministic requests without duplicating chat orchestration logic.
  */
-@Slf4j
 @RestController
 @RequestMapping("/api/catalog-commands")
 public class CatalogCommandController {
+
+    private static final Logger log = LoggerFactory.getLogger(CatalogCommandController.class);
 
     private final ExecuteChatUseCase executeChatUseCase;
     private final StoreDraftContextUseCase storeDraftContextUseCase;

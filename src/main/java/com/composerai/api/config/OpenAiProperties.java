@@ -1,8 +1,6 @@
 package com.composerai.api.config;
 
 import java.util.List;
-import lombok.Getter;
-import lombok.Setter;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.Configuration;
 
@@ -40,8 +38,6 @@ import org.springframework.context.annotation.Configuration;
  *
  * See: https://docs.spring.io/spring-boot/reference/features/external-config.html
  */
-@Getter
-@Setter
 @Configuration
 @ConfigurationProperties(prefix = "openai")
 public class OpenAiProperties {
@@ -69,33 +65,83 @@ public class OpenAiProperties {
     /**
      * OpenAI API credentials and connection settings.
      */
-    @Getter
-    @Setter
     public static class Api {
         private String key;
         private String baseUrl;
+
+        public String getKey() {
+            return key;
+        }
+
+        public void setKey(String key) {
+            this.key = key;
+        }
+
+        public String getBaseUrl() {
+            return baseUrl;
+        }
+
+        public void setBaseUrl(String baseUrl) {
+            this.baseUrl = baseUrl;
+        }
     }
 
     /**
      * Chat completion model configuration.
      */
-    @Getter
-    @Setter
     public static class Model {
         private String chat;
         private Double temperature = 0.5; // Default temperature for all requests
         private Long maxOutputTokens = null; // null = use model default
         private Double topP = null; // null = use model default
+
+        public String getChat() {
+            return chat;
+        }
+
+        public void setChat(String chat) {
+            this.chat = chat;
+        }
+
+        public Double getTemperature() {
+            return temperature;
+        }
+
+        public void setTemperature(Double temperature) {
+            this.temperature = temperature;
+        }
+
+        public Long getMaxOutputTokens() {
+            return maxOutputTokens;
+        }
+
+        public void setMaxOutputTokens(Long maxOutputTokens) {
+            this.maxOutputTokens = maxOutputTokens;
+        }
+
+        public Double getTopP() {
+            return topP;
+        }
+
+        public void setTopP(Double topP) {
+            this.topP = topP;
+        }
     }
 
     /**
      * Vector embedding model configuration.
      * Default: text-embedding-3-small (1536 dimensions, cost-effective)
      */
-    @Getter
-    @Setter
     public static class Embedding {
         private String model = "text-embedding-3-small";
+
+        public String getModel() {
+            return model;
+        }
+
+        public void setModel(String model) {
+            this.model = model;
+        }
     }
 
     /**
@@ -109,8 +155,6 @@ public class OpenAiProperties {
      *
      * Defaults: 120 seconds timeout, 10 seconds heartbeat interval
      */
-    @Getter
-    @Setter
     public static class Stream {
         private int timeoutSeconds = 120;
         private int heartbeatIntervalSeconds = 10;
@@ -121,16 +165,38 @@ public class OpenAiProperties {
         public long getTimeoutMillis() {
             return (long) timeoutSeconds * 1000;
         }
+
+        public int getTimeoutSeconds() {
+            return timeoutSeconds;
+        }
+
+        public void setTimeoutSeconds(int timeoutSeconds) {
+            this.timeoutSeconds = timeoutSeconds;
+        }
+
+        public int getHeartbeatIntervalSeconds() {
+            return heartbeatIntervalSeconds;
+        }
+
+        public void setHeartbeatIntervalSeconds(int heartbeatIntervalSeconds) {
+            this.heartbeatIntervalSeconds = heartbeatIntervalSeconds;
+        }
     }
 
     /**
      * Reasoning/thinking request configuration.
      * A configured default is optional; explicit enablement falls back to the canonical domain default.
      */
-    @Getter
-    @Setter
     public static class Reasoning {
         private String defaultEffort;
+
+        public String getDefaultEffort() {
+            return defaultEffort;
+        }
+
+        public void setDefaultEffort(String defaultEffort) {
+            this.defaultEffort = defaultEffort;
+        }
     }
 
     /**
@@ -140,20 +206,40 @@ public class OpenAiProperties {
      * the same max_output_tokens budget on some upstreams, so a tiny cap can starve
      * the visible answer.
      */
-    @Getter
-    @Setter
     public static class Intent {
         private String defaultCategory = "question";
         private long maxOutputTokens = 512L;
         private String categories = "search, compose, summarize, analyze, question, or other";
+
+        public String getDefaultCategory() {
+            return defaultCategory;
+        }
+
+        public void setDefaultCategory(String defaultCategory) {
+            this.defaultCategory = defaultCategory;
+        }
+
+        public long getMaxOutputTokens() {
+            return maxOutputTokens;
+        }
+
+        public void setMaxOutputTokens(long maxOutputTokens) {
+            this.maxOutputTokens = maxOutputTokens;
+        }
+
+        public String getCategories() {
+            return categories;
+        }
+
+        public void setCategories(String categories) {
+            this.categories = categories;
+        }
     }
 
     /**
      * System prompts for AI interactions.
      * Define assistant behavior and response format.
      */
-    @Getter
-    @Setter
     public static class Prompts {
         private String emailAssistantSystem = """
             You are Composer, the AI engine inside the Composer email intelligence workspace.
@@ -186,18 +272,56 @@ public class OpenAiProperties {
             Analyze the user's intent and classify it into one of these categories: {categories}.
             Respond with just the category name.
             """;
+
+        public String getEmailAssistantSystem() {
+            return emailAssistantSystem;
+        }
+
+        public void setEmailAssistantSystem(String emailAssistantSystem) {
+            this.emailAssistantSystem = emailAssistantSystem;
+        }
+
+        public String getIntentAnalysisSystem() {
+            return intentAnalysisSystem;
+        }
+
+        public void setIntentAnalysisSystem(String intentAnalysisSystem) {
+            this.intentAnalysisSystem = intentAnalysisSystem;
+        }
     }
 
     /**
      * Default values for chat requests.
      * Defaults: 5 search results, 4000 char limit, thinking unspecified
      */
-    @Getter
-    @Setter
     public static class Defaults {
         private int maxSearchResults = 5;
         private int maxMessageLength = 4000;
         private Boolean thinkingEnabled;
+
+        public int getMaxSearchResults() {
+            return maxSearchResults;
+        }
+
+        public void setMaxSearchResults(int maxSearchResults) {
+            this.maxSearchResults = maxSearchResults;
+        }
+
+        public int getMaxMessageLength() {
+            return maxMessageLength;
+        }
+
+        public void setMaxMessageLength(int maxMessageLength) {
+            this.maxMessageLength = maxMessageLength;
+        }
+
+        public Boolean getThinkingEnabled() {
+            return thinkingEnabled;
+        }
+
+        public void setThinkingEnabled(Boolean thinkingEnabled) {
+            this.thinkingEnabled = thinkingEnabled;
+        }
     }
 
     /**
@@ -207,8 +331,6 @@ public class OpenAiProperties {
      *
      * @see <a href="https://openrouter.ai/docs/features/provider-routing">OpenRouter Provider Routing</a>
      */
-    @Getter
-    @Setter
     public static class Provider {
         /** Sort providers by: price, throughput, or latency */
         private String sort = null; // null = no sorting preference
@@ -216,6 +338,30 @@ public class OpenAiProperties {
         private List<String> order = List.of("novita"); // Default to novita
         /** Allow fallback to other providers if the primary fails */
         private Boolean allowFallbacks = true;
+
+        public String getSort() {
+            return sort;
+        }
+
+        public void setSort(String sort) {
+            this.sort = sort;
+        }
+
+        public List<String> getOrder() {
+            return order;
+        }
+
+        public void setOrder(List<String> order) {
+            this.order = order;
+        }
+
+        public Boolean getAllowFallbacks() {
+            return allowFallbacks;
+        }
+
+        public void setAllowFallbacks(Boolean allowFallbacks) {
+            this.allowFallbacks = allowFallbacks;
+        }
     }
 
     private Provider provider = new Provider();
@@ -234,5 +380,89 @@ public class OpenAiProperties {
             providerCapabilities = ProviderCapabilities.detect(api.getBaseUrl());
         }
         return providerCapabilities;
+    }
+
+    public Api getApi() {
+        return api;
+    }
+
+    public void setApi(Api api) {
+        this.api = api;
+    }
+
+    public Model getModel() {
+        return model;
+    }
+
+    public void setModel(Model model) {
+        this.model = model;
+    }
+
+    public Embedding getEmbedding() {
+        return embedding;
+    }
+
+    public void setEmbedding(Embedding embedding) {
+        this.embedding = embedding;
+    }
+
+    public Stream getStream() {
+        return stream;
+    }
+
+    public void setStream(Stream stream) {
+        this.stream = stream;
+    }
+
+    public Reasoning getReasoning() {
+        return reasoning;
+    }
+
+    public void setReasoning(Reasoning reasoning) {
+        this.reasoning = reasoning;
+    }
+
+    public Intent getIntent() {
+        return intent;
+    }
+
+    public void setIntent(Intent intent) {
+        this.intent = intent;
+    }
+
+    public Prompts getPrompts() {
+        return prompts;
+    }
+
+    public void setPrompts(Prompts prompts) {
+        this.prompts = prompts;
+    }
+
+    public Defaults getDefaults() {
+        return defaults;
+    }
+
+    public void setDefaults(Defaults defaults) {
+        this.defaults = defaults;
+    }
+
+    public boolean isLocalDebugEnabled() {
+        return localDebugEnabled;
+    }
+
+    public void setLocalDebugEnabled(boolean localDebugEnabled) {
+        this.localDebugEnabled = localDebugEnabled;
+    }
+
+    public void setProviderCapabilities(ProviderCapabilities providerCapabilities) {
+        this.providerCapabilities = providerCapabilities;
+    }
+
+    public Provider getProvider() {
+        return provider;
+    }
+
+    public void setProvider(Provider provider) {
+        this.provider = provider;
     }
 }

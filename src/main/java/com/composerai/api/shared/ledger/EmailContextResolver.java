@@ -8,7 +8,8 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
-import lombok.extern.slf4j.Slf4j;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 
 /**
@@ -17,9 +18,10 @@ import org.springframework.stereotype.Component;
  * {@link EmailMessageProvider}; workers should treat the lookup as opportunistic and tolerate
  * misses when the mailbox snapshot is unavailable.
  */
-@Slf4j
 @Component
 public class EmailContextResolver {
+
+    private static final Logger log = LoggerFactory.getLogger(EmailContextResolver.class);
 
     private final EmailMessageProvider emailMessageProvider;
     private final ConcurrentHashMap<String, EmailMessage> cache = new ConcurrentHashMap<>();

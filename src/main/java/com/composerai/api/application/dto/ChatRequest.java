@@ -9,13 +9,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import java.util.LinkedHashMap;
 import java.util.Map;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
 
-@Data
-@NoArgsConstructor
-@AllArgsConstructor
 /**
  * Canonical chat payload shared by both free-form chat and catalog-driven AI commands.
  * Unknown JSON properties are tolerated so the frontend can attach telemetry fields
@@ -79,6 +73,8 @@ public class ChatRequest {
     @Size(max = 320, message = "recipientEmail cannot exceed 320 characters")
     private String recipientEmail;
 
+    public ChatRequest() {}
+
     // Custom constructor for common test case: message, conversationId, maxResults
     public ChatRequest(String message, String conversationId, int maxResults) {
         this.message = message;
@@ -89,5 +85,129 @@ public class ChatRequest {
 
     public void setCommandArgs(Map<String, String> commandArgs) {
         this.commandArgs = commandArgs == null ? new LinkedHashMap<>() : new LinkedHashMap<>(commandArgs);
+    }
+
+    public String getMessage() {
+        return message;
+    }
+
+    public void setMessage(String message) {
+        this.message = message;
+    }
+
+    public String getConversationId() {
+        return conversationId;
+    }
+
+    public void setConversationId(String conversationId) {
+        this.conversationId = conversationId;
+    }
+
+    public int getMaxResults() {
+        return maxResults;
+    }
+
+    public void setMaxResults(int maxResults) {
+        this.maxResults = maxResults;
+    }
+
+    public String getEmailContext() {
+        return emailContext;
+    }
+
+    public void setEmailContext(String emailContext) {
+        this.emailContext = emailContext;
+    }
+
+    public String getContextId() {
+        return contextId;
+    }
+
+    public void setContextId(String contextId) {
+        this.contextId = contextId;
+    }
+
+    public Boolean getThinkingEnabled() {
+        return thinkingEnabled;
+    }
+
+    public void setThinkingEnabled(Boolean thinkingEnabled) {
+        this.thinkingEnabled = thinkingEnabled;
+    }
+
+    public ReasoningEffortLevel getThinkingLevel() {
+        return thinkingLevel;
+    }
+
+    public void setThinkingLevel(ReasoningEffortLevel thinkingLevel) {
+        this.thinkingLevel = thinkingLevel;
+    }
+
+    public boolean isJsonOutput() {
+        return jsonOutput;
+    }
+
+    public void setJsonOutput(boolean jsonOutput) {
+        this.jsonOutput = jsonOutput;
+    }
+
+    public String getAiCommand() {
+        return aiCommand;
+    }
+
+    public void setAiCommand(String aiCommand) {
+        this.aiCommand = aiCommand;
+    }
+
+    public String getCommandVariant() {
+        return commandVariant;
+    }
+
+    public void setCommandVariant(String commandVariant) {
+        this.commandVariant = commandVariant;
+    }
+
+    public Map<String, String> getCommandArgs() {
+        return commandArgs;
+    }
+
+    public String getSubject() {
+        return subject;
+    }
+
+    public void setSubject(String subject) {
+        this.subject = subject;
+    }
+
+    public String getJourneyScope() {
+        return journeyScope;
+    }
+
+    public void setJourneyScope(String journeyScope) {
+        this.journeyScope = journeyScope;
+    }
+
+    public String getJourneyScopeTarget() {
+        return journeyScopeTarget;
+    }
+
+    public void setJourneyScopeTarget(String journeyScopeTarget) {
+        this.journeyScopeTarget = journeyScopeTarget;
+    }
+
+    public String getRecipientName() {
+        return recipientName;
+    }
+
+    public void setRecipientName(String recipientName) {
+        this.recipientName = recipientName;
+    }
+
+    public String getRecipientEmail() {
+        return recipientEmail;
+    }
+
+    public void setRecipientEmail(String recipientEmail) {
+        this.recipientEmail = recipientEmail;
     }
 }

@@ -23,12 +23,6 @@ java {
     }
 }
 
-configurations {
-    compileOnly {
-        extendsFrom(configurations.annotationProcessor.get())
-    }
-}
-
 repositories {
     mavenCentral()
 }
@@ -46,12 +40,6 @@ dependencies {
     // Jackson
     implementation("com.fasterxml.jackson.datatype:jackson-datatype-jsr310")
     implementation("com.fasterxml.jackson.core:jackson-databind")
-
-    // Lombok
-    compileOnly("org.projectlombok:lombok:1.18.42")
-    annotationProcessor("org.projectlombok:lombok:1.18.42")
-    testCompileOnly("org.projectlombok:lombok:1.18.42")
-    testAnnotationProcessor("org.projectlombok:lombok:1.18.42")
 
     // OpenAI (manages its own OkHttp dependency)
     implementation("com.openai:openai-java:4.16.1")
@@ -100,6 +88,8 @@ tasks.withType<Test> {
         // Suppress sun.misc.Unsafe deprecation warnings from gRPC/Netty (Qdrant client dependency)
         // See: https://netty.io/wiki/java-24-and-sun.misc.unsafe.html
         "--sun-misc-unsafe-memory-access=allow",
+        // gRPC/Netty (Qdrant client) loads its native transport library.
+        "--enable-native-access=ALL-UNNAMED",
     )
 }
 
@@ -140,31 +130,8 @@ tasks.named<com.github.spotbugs.snom.SpotBugsTask>("spotbugsMain") {
     reports.maybeCreate("text").required.set(false)
 }
 
-// Java 25 preview support if needed, though most things should just work with 25
-// JVM arguments required for Lombok compatibility with JDK 25+ (access to internal compiler APIs)
-val lombokJvmArgs =
-    listOf(
-        "--add-opens=java.base/java.lang=ALL-UNNAMED",
-        "--add-opens=java.base/java.util=ALL-UNNAMED",
-        "--add-opens=java.base/java.net=ALL-UNNAMED",
-        "--add-opens=java.base/java.io=ALL-UNNAMED",
-        "--add-opens=java.base/sun.nio.ch=ALL-UNNAMED",
-        "--add-opens=jdk.compiler/com.sun.tools.javac.code=ALL-UNNAMED",
-        "--add-opens=jdk.compiler/com.sun.tools.javac.comp=ALL-UNNAMED",
-        "--add-opens=jdk.compiler/com.sun.tools.javac.file=ALL-UNNAMED",
-        "--add-opens=jdk.compiler/com.sun.tools.javac.main=ALL-UNNAMED",
-        "--add-opens=jdk.compiler/com.sun.tools.javac.model=ALL-UNNAMED",
-        "--add-opens=jdk.compiler/com.sun.tools.javac.parser=ALL-UNNAMED",
-        "--add-opens=jdk.compiler/com.sun.tools.javac.processing=ALL-UNNAMED",
-        "--add-opens=jdk.compiler/com.sun.tools.javac.tree=ALL-UNNAMED",
-        "--add-opens=jdk.compiler/com.sun.tools.javac.util=ALL-UNNAMED",
-        "--add-opens=jdk.compiler/com.sun.tools.javac.jvm=ALL-UNNAMED",
-    )
-
 tasks.withType<JavaCompile> {
-    options.isFork = true
     options.compilerArgs.add("-parameters")
-    options.forkOptions.jvmArgs = lombokJvmArgs
 }
 
 springBoot {
@@ -181,5 +148,5 @@ tasks.withType<org.springframework.boot.gradle.tasks.run.BootRun> {
     systemProperty("spring.classformat.ignore", "true")
     // Suppress sun.misc.Unsafe deprecation warnings from gRPC/Netty (Qdrant client dependency)
     // See: https://netty.io/wiki/java-24-and-sun.misc.unsafe.html
-    jvmArgs("--sun-misc-unsafe-memory-access=allow")
+    jvmArgs("--sun-misc-unsafe-memory-access=allow", "--enable-native-access=ALL-UNNAMED")
 }

@@ -10,7 +10,8 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
-import lombok.extern.slf4j.Slf4j;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -21,10 +22,11 @@ import org.springframework.web.bind.annotation.RestController;
  * Exposes UI-only session utilities (outside /api/**) so the frontend can renew its UI nonce
  * after servlet session expiry without weakening API guards.
  */
-@Slf4j
 @RestController
 @RequestMapping("/ui/session")
 public class UiSessionController {
+
+    private static final Logger log = LoggerFactory.getLogger(UiSessionController.class);
 
     private static final int DEFAULT_HTTP_PORT = 80;
     private static final int DEFAULT_HTTPS_PORT = 443;
