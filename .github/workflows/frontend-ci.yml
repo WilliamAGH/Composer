@@ -12,6 +12,11 @@ jobs:
   frontend-build:
     runs-on: ubuntu-latest
     timeout-minutes: 2
+    env:
+      # actions/checkout runs `git init`; naming the initial branch removes git's default-branch hint.
+      GIT_CONFIG_COUNT: 1
+      GIT_CONFIG_KEY_0: init.defaultBranch
+      GIT_CONFIG_VALUE_0: dev
     defaults:
       run:
         working-directory: frontend/email-client
