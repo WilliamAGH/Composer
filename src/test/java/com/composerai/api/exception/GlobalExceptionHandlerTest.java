@@ -2,12 +2,10 @@ package com.composerai.api.exception;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-import ch.qos.logback.classic.Logger;
-import ch.qos.logback.classic.spi.ILoggingEvent;
-import ch.qos.logback.core.read.ListAppender;
+import ch.qos.logback.classic.Level;
 import com.composerai.api.dto.ErrorResponse;
+import com.composerai.api.testsupport.LogCapture;
 import org.junit.jupiter.api.Test;
-import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpMethod;
 import org.springframework.mock.web.MockHttpServletRequest;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
@@ -58,24 +56,14 @@ class GlobalExceptionHandlerTest {
         request.setRequestURI("/api/chat");
         RuntimeException ex = new RuntimeException("boom");
 
-        Logger logger = (Logger) LoggerFactory.getLogger(GlobalExceptionHandler.class);
-        ListAppender<ILoggingEvent> listAppender = new ListAppender<>();
-        listAppender.start();
-        boolean originalAdditive = logger.isAdditive();
-        logger.setAdditive(false);
-        logger.addAppender(listAppender);
-
-        try {
+        try (LogCapture handlerLog = LogCapture.of(GlobalExceptionHandler.class)) {
             var response = handler.handleGenericException(ex, request);
             assertEquals(500, response.getStatusCode().value());
             assertEquals("internal_error", response.getBody().error());
 
-            // Ensure the handler would have logged an error without allowing it to reach console output
-            assertTrue(listAppender.list.stream().anyMatch(event -> "Unhandled exception for request to /api/chat"
-                    .equals(event.getFormattedMessage())));
-        } finally {
-            logger.detachAppender(listAppender);
-            logger.setAdditive(originalAdditive);
+            assertTrue(handlerLog.events(Level.ERROR).stream()
+                    .anyMatch(event ->
+                            "Unhandled exception for request to /api/chat".equals(event.getFormattedMessage())));
         }
     }
 }

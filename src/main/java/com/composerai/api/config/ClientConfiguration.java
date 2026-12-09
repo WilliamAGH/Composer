@@ -114,8 +114,12 @@ public class ClientConfiguration {
 
     @Bean(destroyMethod = "close")
     public QdrantClient qdrantClient(QdrantProperties qdrantProperties) {
+        // The startup version handshake only makes sense when a Qdrant server is expected to answer.
         QdrantGrpcClient.Builder builder = QdrantGrpcClient.newBuilder(
-                qdrantProperties.getHost(), qdrantProperties.getPort(), qdrantProperties.isUseTls());
+                qdrantProperties.getHost(),
+                qdrantProperties.getPort(),
+                qdrantProperties.isUseTls(),
+                qdrantProperties.isEnabled());
 
         // Attach API key if provided
         String apiKey = qdrantProperties.getApiKey();

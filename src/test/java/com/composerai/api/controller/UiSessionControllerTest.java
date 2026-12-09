@@ -4,8 +4,10 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import ch.qos.logback.classic.Level;
 import com.composerai.api.config.AiFunctionCatalogProperties;
 import com.composerai.api.config.AppProperties;
+import com.composerai.api.testsupport.LogCapture;
 import java.time.Duration;
 import java.time.Instant;
 import org.junit.jupiter.api.Test;
@@ -37,12 +39,17 @@ class UiSessionControllerTest {
     @Test
     void refreshNonce_returnsValue() throws Exception {
         MockHttpSession session = new MockHttpSession();
-        mockMvc.perform(post("/ui/session/nonce")
-                        .header("Origin", "http://localhost:8090")
-                        .header("X-UI-Request", "nonce-old")
-                        .session(session))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.uiNonce").isNotEmpty());
+        try (LogCapture controllerLog = LogCapture.of(UiSessionController.class)) {
+            mockMvc.perform(post("/ui/session/nonce")
+                            .header("Origin", "http://localhost:8090")
+                            .header("X-UI-Request", "nonce-old")
+                            .session(session))
+                    .andExpect(status().isOk())
+                    .andExpect(jsonPath("$.uiNonce").isNotEmpty());
+
+            org.junit.jupiter.api.Assertions.assertEquals(
+                    1, controllerLog.events(Level.WARN).size());
+        }
     }
 
     @Test

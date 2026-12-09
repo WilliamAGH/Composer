@@ -1,15 +1,18 @@
 package com.composerai.api.adapters.out.openai;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 
+import ch.qos.logback.classic.Level;
 import com.composerai.api.config.ErrorMessagesProperties;
 import com.composerai.api.config.OpenAiProperties;
 import com.composerai.api.domain.model.ChatCompletionCommand;
 import com.composerai.api.domain.model.ReasoningEffortLevel;
+import com.composerai.api.testsupport.LogCapture;
 import com.openai.client.OpenAIClient;
 import com.openai.models.responses.ResponseCreateParams;
 import com.openai.models.responses.ResponseStreamEvent;
@@ -81,8 +84,13 @@ class OpenAiChatClientStreamReliabilityTest {
         AtomicBoolean completed = new AtomicBoolean(false);
         AtomicReference<Throwable> streamFailure = new AtomicReference<>();
 
-        chatClient(sdkClient)
-                .streamResponse(command(null, false), streamEvent -> {}, () -> completed.set(true), streamFailure::set);
+        try (LogCapture executorLog = LogCapture.of(OpenAiResponseStreamExecutor.class)) {
+            chatClient(sdkClient)
+                    .streamResponse(
+                            command(null, false), streamEvent -> {}, () -> completed.set(true), streamFailure::set);
+
+            assertEquals(1, executorLog.events(Level.ERROR).size());
+        }
 
         assertFalse(completed.get());
         assertNotNull(streamFailure.get());
