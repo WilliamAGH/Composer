@@ -6,7 +6,9 @@
   "homepage": "https://composer.email",
   "license": "SEE LICENSE IN ../../LICENSE.md",
   "type": "module",
+  "//": "patches/zod+4.6.7.patch rewords two zod comments that name the Rollup pure annotation token, as upstream colinhacks/zod 2720b8a5de does; drop the patch and patch-package when a zod release after 4.6.7 ships that commit.",
   "scripts": {
+    "postinstall": "patch-package",
     "dev": "npm run dev:css & vite",
     "dev:css": "tailwindcss -i ./src/app.css -o ./src/generated/tailwind.css --content './src/**/*.{js,ts,svelte}' --watch",
     "build": "npm run build:css && vite build --emptyOutDir",
@@ -41,6 +43,7 @@
     "oxfmt": "^0.27.0",
     "oxlint": "^1.42.0",
     "oxlint-tsgolint": "^0.11.3",
+    "patch-package": "^8.0.1",
     "postcss": "^8.5.23",
     "postcss-html": "^1.8.0",
     "stylelint": "^16.25.0",
