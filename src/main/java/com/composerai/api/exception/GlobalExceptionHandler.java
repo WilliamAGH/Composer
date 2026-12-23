@@ -4,9 +4,11 @@ import com.composerai.api.dto.ErrorResponse;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.ConstraintViolationException;
 import java.util.List;
+import java.util.Locale;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -14,6 +16,7 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.multipart.MaxUploadSizeExceededException;
+import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.servlet.NoHandlerFoundException;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
 
@@ -229,6 +232,38 @@ public class GlobalExceptionHandler {
     }
 
     /**
+     * Handle exceptions that carry their own HTTP status, such as {@code ResponseStatusException}
+     * thrown by controllers for invalid request input. Client errors keep their status and reason
+     * and are logged at debug level; server errors are logged at error level.
+     */
+    @ExceptionHandler(ResponseStatusException.class)
+    public ResponseEntity<ErrorResponse> handleResponseStatusException(
+            ResponseStatusException ex, HttpServletRequest request) {
+
+        HttpStatusCode status = ex.getStatusCode();
+        HttpStatus resolvedStatus = HttpStatus.resolve(status.value());
+        String message = ex.getReason() != null
+                ? ex.getReason()
+                : (resolvedStatus != null ? resolvedStatus.getReasonPhrase() : "HTTP " + status.value());
+
+        if (status.is5xxServerError()) {
+            log.error("Request to {} failed with status {}", request.getRequestURI(), status.value(), ex);
+        } else {
+            log.debug("Request to {} was rejected with status {}", request.getRequestURI(), status.value());
+        }
+
+        ErrorResponse errorResponse =
+                new ErrorResponse(errorTypeFor(status), message, status.value(), request.getRequestURI());
+
+        return ResponseEntity.status(status).body(errorResponse);
+    }
+
+    private String errorTypeFor(HttpStatusCode status) {
+        HttpStatus resolved = HttpStatus.resolve(status.value());
+        return resolved != null ? resolved.name().toLowerCase(Locale.ROOT) : "http_error";
+    }
+
+    /**
      * Catch-all handler for any unhandled exceptions.
      * Logs full stack trace but returns safe generic message to client.
      *
@@ -239,6 +274,10 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ErrorResponse> handleGenericException(Exception ex, HttpServletRequest request)
             throws Exception {
+
+        if (ex instanceof ResponseStatusException responseStatusException) {
+            return handleResponseStatusException(responseStatusException, request);
+        }
 
         String requestUri = request.getRequestURI();
 
